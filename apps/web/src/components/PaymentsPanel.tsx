@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { PAYMENT_PAYEE_MAX_LENGTH } from "@unibot/contracts";
-import { Badge, Button, Input, SpotlightCard } from "@unibot/ui-web";
-import { fetchFresh } from "@unibot/core/query";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { PAYMENT_PAYEE_MAX_LENGTH } from "@unibot/contracts";
+import { fetchFresh } from "@unibot/core/query";
+import { Badge, Button, Input, SpotlightCard } from "@unibot/ui-web";
 import { useState } from "react";
 import { useSpaceQueries } from "../lib/query";
 import { rpc } from "../lib/rpc";
@@ -66,12 +66,18 @@ export function PaymentsPanel() {
         <SpotlightCard className="rounded-2xl border border-border bg-card text-card-foreground">
           <div className="border-b border-border px-4 py-3">
             <h2 className="text-sm font-medium">
-              {payee ? <Trans>Change where customers pay</Trans> : <Trans>Where should customers pay?</Trans>}
+              {payee ? (
+                <Trans>Change where customers pay</Trans>
+              ) : (
+                <Trans>Where should customers pay?</Trans>
+              )}
             </h2>
           </div>
           <div className="flex flex-col gap-3 p-4">
             <p className="text-[13px] text-muted-foreground">
-              <Trans>Add the UPI ID bots give customers. You confirm each payment before a bot delivers.</Trans>
+              <Trans>
+                Add the UPI ID bots give customers. You confirm each payment before a bot delivers.
+              </Trans>
             </p>
             <form
               className="flex gap-2"
@@ -162,7 +168,9 @@ export function PaymentsPanel() {
                 <Button
                   size="sm"
                   disabled={busy !== null}
-                  onClick={() => void run(request.id, () => rpc.payments.verify({ id: request.id }))}
+                  onClick={() =>
+                    void run(request.id, () => rpc.payments.verify({ id: request.id }))
+                  }
                 >
                   <Trans>Received</Trans>
                 </Button>
@@ -170,7 +178,9 @@ export function PaymentsPanel() {
                   size="sm"
                   variant="ghost"
                   disabled={busy !== null}
-                  onClick={() => void run(request.id, () => rpc.payments.reject({ id: request.id }))}
+                  onClick={() =>
+                    void run(request.id, () => rpc.payments.reject({ id: request.id }))
+                  }
                 >
                   <Trans>Not received</Trans>
                 </Button>

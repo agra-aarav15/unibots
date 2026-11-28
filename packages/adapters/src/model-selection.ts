@@ -2,8 +2,8 @@ import type { SecretStore } from "@unibot/adapter-kit";
 import { SecretStoreUnavailableError } from "@unibot/adapter-kit";
 import type { Actor } from "@unibot/contracts";
 import {
-  canonicalPiProviderId,
   CLI_PROVIDER_ID,
+  canonicalPiProviderId,
   selectCompatibleModelCredential,
   usableModelId,
 } from "@unibot/contracts";

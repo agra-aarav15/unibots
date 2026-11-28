@@ -160,9 +160,9 @@ export function createJobReconciler(
           deps.reconcileRoutineRetryNotices,
           deps.reconcileSecurityEventRetention,
           deps.reconcileHomeStorage,
-deps.reconcileIdleComputers,
-            deps.reconcileTicketWork,
-            deps.reconcileDeadJobs,
+          deps.reconcileIdleComputers,
+          deps.reconcileTicketWork,
+          deps.reconcileDeadJobs,
         ].map(async (reconcile) => reconcile?.()),
       );
       for (const result of auxiliary) {

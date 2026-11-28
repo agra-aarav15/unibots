@@ -1,10 +1,10 @@
 import { createHmac, randomInt } from "node:crypto";
 import { ORPCError } from "@orpc/server";
 import {
-  PAIRING_CODE_TTL_MS,
-  PAIRING_MAX_ATTEMPTS,
   isLoopbackHost,
   isPrivateNetworkHost,
+  PAIRING_CODE_TTL_MS,
+  PAIRING_MAX_ATTEMPTS,
 } from "@unibot/contracts";
 import { recordSecurityEvent, runAsSystem } from "@unibot/db";
 import type { RouterContext } from "./context.js";
@@ -120,7 +120,9 @@ export function pairingRoutes(ctx: RouterContext) {
           const auth = await deps.auth.$context;
           const session = await auth.internalAdapter.createSession(row.userId, true);
           // The bearer plugin verifies `<token>.<HMAC-SHA256(token)>` with the auth secret.
-          const signature = createHmac("sha256", auth.secret).update(session.token).digest("base64");
+          const signature = createHmac("sha256", auth.secret)
+            .update(session.token)
+            .digest("base64");
           await recordSecurityEvent({
             type: "device.paired",
             userId: row.userId,

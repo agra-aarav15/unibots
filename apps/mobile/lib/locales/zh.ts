@@ -1,11 +1,12 @@
 export const ZH_MESSAGES: Record<string, string> = {
-  "Command": "命令",
+  Command: "命令",
   "Command to run": "要运行的命令",
   "Connect command": "连接命令",
-  "Folder": "文件夹",
+  Folder: "文件夹",
   "Model name": "模型名称",
   "Working folder": "工作文件夹",
-  "Use {prompt} for the message and {model} for the model name.": "用 {prompt} 表示消息，用 {model} 表示模型名称。",
+  "Use {prompt} for the message and {model} for the model name.":
+    "用 {prompt} 表示消息，用 {model} 表示模型名称。",
   "How other bots see it": "其他机器人如何了解它",
   "Share to": "分享到",
   "{count} files": "{count} 个文件",

@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { rememberQueryUser } from "./last-user";
 import {
   clearPersistedQueryCache,
-  hydrateQueryCache,
   hydratableQueries,
+  hydrateQueryCache,
   persistedSnapshot,
   snapshotApplies,
   startQueryCachePersistence,
@@ -100,10 +100,7 @@ describe("what a reload trusts", () => {
 
     const restored = hydratableQueries(
       {
-        queries: [
-          { queryKey: ["user:a", "fresh"] },
-          { queryKey: ["user:a", "settled"] },
-        ] as never,
+        queries: [{ queryKey: ["user:a", "fresh"] }, { queryKey: ["user:a", "settled"] }] as never,
       },
       client,
     );

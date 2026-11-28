@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
   BotSecretMetadata,
   LoginFieldInput,
@@ -16,7 +17,6 @@ import {
 import { fetchFresh, writeSaved } from "@unibot/core/query";
 import { Button, Input, NativeSelect, NativeSelectOption } from "@unibot/ui-web";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@unibot/ui-web/components/ui/tooltip";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Copy, Eye, EyeOff, Plus, RotateCcw, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useCopyText } from "../lib/copy-text";

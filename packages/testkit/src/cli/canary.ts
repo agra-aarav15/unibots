@@ -2,8 +2,8 @@ import { execSync } from "node:child_process";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { loadRootEnv } from "@unibot/core/node/load-root-env";
 import type { StartedPostgreSqlContainer } from "@testcontainers/postgresql";
+import { loadRootEnv } from "@unibot/core/node/load-root-env";
 import { disposableDatabaseEnv, startPostgres } from "./postgres.js";
 
 async function main() {

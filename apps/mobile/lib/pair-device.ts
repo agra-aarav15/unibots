@@ -62,9 +62,9 @@ export async function pairWithComputer(input: {
   } catch {
     return { ok: false, error: "Could not reach the computer. Check the address and the network." };
   }
-  const body = (await response.json().catch(() => null)) as
-    | { json?: { token?: unknown; apiUrl?: unknown; message?: unknown } }
-    | null;
+  const body = (await response.json().catch(() => null)) as {
+    json?: { token?: unknown; apiUrl?: unknown; message?: unknown };
+  } | null;
   if (!response.ok) {
     const message = body?.json?.message;
     return {

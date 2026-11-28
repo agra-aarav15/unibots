@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useQueryClient } from "@tanstack/react-query";
 import type {
   SettingsScope,
   VoiceCatalogEntry,
@@ -25,7 +26,6 @@ import {
   NativeSelectOption,
   Spinner,
 } from "@unibot/ui-web";
-import { useQueryClient } from "@tanstack/react-query";
 import { XIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSpaceQueries } from "../lib/query";

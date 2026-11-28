@@ -34,7 +34,9 @@ async function render(markup: string, size: number): Promise<Buffer> {
 }
 
 async function png(markup: string, name: string, size: number): Promise<void> {
-  await sharp(await render(markup, size)).png().toFile(path(name));
+  await sharp(await render(markup, size))
+    .png()
+    .toFile(path(name));
 }
 
 /** PNG frames inside an ICO are supported by Windows and every browser today. */
@@ -115,12 +117,20 @@ await png(plate, "apps/mobile/assets/favicon.png", 128);
 
 // Splash: the glyph alone, padded so it sits on either splash colour.
 await sharp(await render(glyph, 620))
-  .extend({ top: 202, bottom: 202, left: 202, right: 202, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+  .extend({
+    top: 202,
+    bottom: 202,
+    left: 202,
+    right: 202,
+    background: { r: 0, g: 0, b: 0, alpha: 0 },
+  })
   .png()
   .toFile(path("apps/mobile/assets/splash-icon.png"));
 
 // Status-bar icons must be flat white with transparency, never colour.
-await sharp(await render(mono, 72)).png().toFile(path("apps/mobile/assets/notification-icon.png"));
+await sharp(await render(mono, 72))
+  .png()
+  .toFile(path("apps/mobile/assets/notification-icon.png"));
 
 // Desktop: Windows/Linux icon set plus the development and macOS exports.
 await png(plate, "apps/desktop/assets/icon.png", 1024);
@@ -130,9 +140,10 @@ await png(plate, "apps/desktop/assets/icon-macos.png", 1024);
 // Installer sidebar art: the glyph on the light plate the NSIS wizard draws.
 const installerPlate = `<svg xmlns="http://www.w3.org/2000/svg" width="660" height="400" viewBox="0 0 660 400"><rect width="660" height="400" fill="#fcfcfc"/><g transform="translate(179 22) scale(0.3)">${glyphSvg().replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g></svg>`;
 await sharp(svg(installerPlate)).png().toFile(path("apps/desktop/assets/background.png"));
-await sharp(svg(installerPlate)).resize(1320, 800).png().toFile(
-  path("apps/desktop/assets/background@2x.png"),
-);
+await sharp(svg(installerPlate))
+  .resize(1320, 800)
+  .png()
+  .toFile(path("apps/desktop/assets/background@2x.png"));
 
 // Keep the design grid honest: a stroke wider than the bowl cannot form a U.
 if (MARK.stroke >= MARK.bowlRadius * 2) {

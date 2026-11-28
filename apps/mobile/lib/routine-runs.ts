@@ -1,6 +1,6 @@
+import { useInfiniteQuery } from "@tanstack/react-query";
 import type { RoutineHistory, RoutineRun, RoutineRunCursor } from "@unibot/contracts";
 import { mergeRoutineRunPages, routineHistoryPage } from "@unibot/core";
-import { useInfiniteQuery } from "@tanstack/react-query";
 import { useFocusEffect } from "expo-router";
 import { useCallback } from "react";
 import { queryClient, rpcQuery } from "./query";

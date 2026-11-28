@@ -97,7 +97,11 @@ function harness(initial: Contact[] = []) {
     },
     bot: { findUnique: async () => ({ name: "Sales" }) },
     externalConversation: {
-      upsert: async ({ where }: { where: { provider_workspaceId_externalKey: { externalKey: string } } }) => {
+      upsert: async ({
+        where,
+      }: {
+        where: { provider_workspaceId_externalKey: { externalKey: string } };
+      }) => {
         const key = where.provider_workspaceId_externalKey.externalKey;
         const existing = conversations.get(key);
         if (existing) return existing;
@@ -141,7 +145,10 @@ describe("starting an email conversation", () => {
     });
     expect(result).toEqual({ address: "customer@example.com", seq: 3 });
     expect(contacts).toHaveLength(1);
-    expect(contacts[0]).toMatchObject({ address: "customer@example.com", subject: "A note from Sales" });
+    expect(contacts[0]).toMatchObject({
+      address: "customer@example.com",
+      subject: "A note from Sales",
+    });
     expect(conversations.size).toBe(1);
     expect(sendUserMessage).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -297,9 +304,9 @@ describe("stopping emails", () => {
       unsubscribeEmailContact(deps, { contactId, token: "forged", secret: "secret" }),
     ).resolves.toBe(false);
     expect(contacts[0]?.optedOutAt).toBeNull();
-    await expect(unsubscribeEmailContact(deps, { contactId, token, secret: "secret" })).resolves.toBe(
-      true,
-    );
+    await expect(
+      unsubscribeEmailContact(deps, { contactId, token, secret: "secret" }),
+    ).resolves.toBe(true);
     expect(contacts[0]?.optedOutAt).toBeInstanceOf(Date);
   });
 });

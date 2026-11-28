@@ -1,11 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ORPCError } from "@orpc/client";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { AgentSkill, AgentSkillCatalogEntry, MemoryDocument } from "@unibot/contracts";
 import { isDeletableMemoryDocument, isEmptyBotMemory } from "@unibot/contracts";
 import { fetchFresh, writeSaved } from "@unibot/core/query";
 import { Badge, Button, Skeleton, Textarea } from "@unibot/ui-web";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@unibot/ui-web/components/ui/tooltip";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Download, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {

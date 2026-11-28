@@ -1,5 +1,6 @@
 import type { ModelHeaderRow } from "@unibot/contracts";
 import { serverHeadersFromRows } from "@unibot/contracts";
+import Constants from "expo-constants";
 import { Stack, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput } from "react-native";
@@ -17,10 +18,9 @@ import {
   saveApiBase,
   usesCustomApiBase,
 } from "../lib/api";
-import Constants from "expo-constants";
 import { useI18n } from "../lib/i18n";
-import { PAIRING_CODE_LENGTH, pairWithComputer } from "../lib/pair-device";
 import { useMobileTokens } from "../lib/native";
+import { PAIRING_CODE_LENGTH, pairWithComputer } from "../lib/pair-device";
 import { serverHeaders } from "../lib/server-headers";
 import { useSideInsets } from "../lib/side-insets";
 import { errorText } from "../lib/user-error";

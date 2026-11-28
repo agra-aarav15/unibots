@@ -52,11 +52,17 @@ describe("passkeysSupported", () => {
               },
       },
     });
-    await expect(passkeysSupported("agents.example.com", mac(["agents.example.com"]))).resolves.toBe(true);
-    await expect(passkeysSupported("Agents.Example.com", mac(["agents.example.com"]))).resolves.toBe(true);
+    await expect(
+      passkeysSupported("agents.example.com", mac(["agents.example.com"])),
+    ).resolves.toBe(true);
+    await expect(
+      passkeysSupported("Agents.Example.com", mac(["agents.example.com"])),
+    ).resolves.toBe(true);
     await expect(passkeysSupported("agents.example.com", mac([]))).resolves.toBe(false);
     await expect(passkeysSupported("agents.example.com", mac())).resolves.toBe(false);
-    await expect(passkeysSupported("agents.example.com", mac(new Error("ipc")))).resolves.toBe(false);
+    await expect(passkeysSupported("agents.example.com", mac(new Error("ipc")))).resolves.toBe(
+      false,
+    );
     const selfHosted = { ...mac(["agents.example.com"]), host: "unibot.example.com" };
     await expect(passkeysSupported("unibot.example.com", selfHosted)).resolves.toBe(false);
     expect(

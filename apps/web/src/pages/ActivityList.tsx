@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useQuery } from "@tanstack/react-query";
 import type { RunActivityRow, RunStatus } from "@unibot/contracts";
 import { isAgedStuckWork, isRetryableError } from "@unibot/core";
 import {
@@ -12,7 +13,6 @@ import {
   NativeSelectOption,
   Spinner,
 } from "@unibot/ui-web";
-import { useQuery } from "@tanstack/react-query";
 import { useId, useMemo, useState } from "react";
 import type { ActivityListFilters } from "../lib/activity-list-filters";
 import {

@@ -407,7 +407,7 @@ export function CompatibleKeyControls({
           className="mt-2 h-10 text-foreground"
         />
       </CompatibleKeyField>
-<Button
+      <Button
         type="button"
         variant="secondary"
         className="mt-3"

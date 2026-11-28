@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { CapabilityInstall, PluginMarketplaceEntry } from "@unibot/contracts";
 import { PluginPreviewSchema } from "@unibot/contracts";
 import { installedPluginParts, matchesPluginQuery } from "@unibot/core";
@@ -14,7 +15,6 @@ import {
   Input,
   Spinner,
 } from "@unibot/ui-web";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, X } from "lucide-react";
 import { useState } from "react";
 import { useSpaceQueries } from "../../lib/query";

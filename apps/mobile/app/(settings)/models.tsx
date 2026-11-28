@@ -1,3 +1,4 @@
+import { isCancelledError, useQuery } from "@tanstack/react-query";
 import {
   canonicalPiProviderId,
   isOllamaCloudBaseUrl,
@@ -6,7 +7,6 @@ import {
 } from "@unibot/contracts";
 import { popularModelProvidersFirst } from "@unibot/core";
 import { fetchFresh } from "@unibot/core/query";
-import { isCancelledError, useQuery } from "@tanstack/react-query";
 import type { Href } from "expo-router";
 import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

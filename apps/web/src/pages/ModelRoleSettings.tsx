@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useQueryClient } from "@tanstack/react-query";
 import type {
   ModelBackupChoice,
   ModelCredential,
@@ -29,7 +30,6 @@ import {
   DropdownMenuTrigger,
   Spinner,
 } from "@unibot/ui-web";
-import { useQueryClient } from "@tanstack/react-query";
 import { GripVertical, MoreHorizontal, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";

@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { skipToken, useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChatMarkdown } from "@unibot/chat-ui/web";
 import type { Artifact, Bot } from "@unibot/contracts";
 import { isAttachmentImageMimeType } from "@unibot/contracts";
@@ -23,7 +24,6 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@unibot/ui-web";
-import { skipToken, useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ChevronLeft,
   Download,

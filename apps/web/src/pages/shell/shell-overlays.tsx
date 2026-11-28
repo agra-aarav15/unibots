@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import type {
   Bot,
   BotAvatarSet,
@@ -7,7 +8,6 @@ import type {
   UsageSummary,
 } from "@unibot/contracts";
 import { writeSaved } from "@unibot/core/query";
-import { useQuery } from "@tanstack/react-query";
 import type { RefObject } from "react";
 import { useCallback } from "react";
 import { lazyOverlay } from "../../components/ErrorBoundary";

@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import { hostMatchesPasskeyRpId } from "@unibot/core";
 import { WebAuthnAbortService } from "@simplewebauthn/browser";
+import { hostMatchesPasskeyRpId } from "@unibot/core";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { fetchAuthCapabilities } from "./auth-capabilities";
 import type { UniBotDesktop } from "./desktop";

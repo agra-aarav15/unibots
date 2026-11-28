@@ -75,7 +75,12 @@ export function createBackgroundJobHandlers(deps: {
   deploymentModelConfigured?: boolean;
   messaging?: MessagingSurface;
   /** Present only when the deployment can send email; wires the email-outreach outbox. */
-  emailDelivery?: { email: TransactionalEmailProvider; from: string; origin: string; secret: string };
+  emailDelivery?: {
+    email: TransactionalEmailProvider;
+    from: string;
+    origin: string;
+    secret: string;
+  };
   cloudAgent?: CloudAgentConnection | null;
   paymentWallet?: PaymentWalletProvider | null;
   notifications?: ExpoPushProvider;

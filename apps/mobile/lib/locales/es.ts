@@ -1,11 +1,12 @@
 export const ES_MESSAGES: Record<string, string> = {
-  "Command": "Comando",
+  Command: "Comando",
   "Command to run": "Comando a ejecutar",
   "Connect command": "Conectar comando",
-  "Folder": "Carpeta",
+  Folder: "Carpeta",
   "Model name": "Nombre del modelo",
   "Working folder": "Carpeta de trabajo",
-  "Use {prompt} for the message and {model} for the model name.": "Usa {prompt} para el mensaje y {model} para el nombre del modelo.",
+  "Use {prompt} for the message and {model} for the model name.":
+    "Usa {prompt} para el mensaje y {model} para el nombre del modelo.",
   "How other bots see it": "Cómo lo ven otros bots",
   "Share to": "Compartir en",
   "{count} files": "{count} archivos",

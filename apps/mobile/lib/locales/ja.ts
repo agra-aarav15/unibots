@@ -1,11 +1,12 @@
 export const JA_MESSAGES: Record<string, string> = {
-  "Command": "コマンド",
+  Command: "コマンド",
   "Command to run": "実行するコマンド",
   "Connect command": "コマンドを接続",
-  "Folder": "フォルダ",
+  Folder: "フォルダ",
   "Model name": "モデル名",
   "Working folder": "作業フォルダ",
-  "Use {prompt} for the message and {model} for the model name.": "メッセージには {prompt}、モデル名には {model} を使います。",
+  "Use {prompt} for the message and {model} for the model name.":
+    "メッセージには {prompt}、モデル名には {model} を使います。",
   "How other bots see it": "他のボットからの見え方",
   "Share to": "共有先",
   "{count} files": "{count}個のファイル",

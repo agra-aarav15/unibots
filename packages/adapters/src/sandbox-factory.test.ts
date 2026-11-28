@@ -27,9 +27,9 @@ describe("createSandboxProvider", () => {
 
   it("fails a computer call with the unconfigured error so the API answers 503, not 500", async () => {
     const sandbox = await createSandboxProvider("none", {});
-    await expect(
-      sandbox.provision({ botId: "b", homePath: "/tmp" }, ctx),
-    ).rejects.toBeInstanceOf(SandboxUnconfiguredError);
+    await expect(sandbox.provision({ botId: "b", homePath: "/tmp" }, ctx)).rejects.toBeInstanceOf(
+      SandboxUnconfiguredError,
+    );
   });
 
   it("boots without a remote key and keeps computers unavailable", async () => {

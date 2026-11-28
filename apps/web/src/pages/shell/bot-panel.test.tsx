@@ -25,9 +25,7 @@ vi.mock("../../lib/rpc", () => {
       revoke: vi.fn(),
     },
     emailOutreach: {
-      status: vi
-        .fn()
-        .mockResolvedValue({ available: false, sendingAddress: null, contacts: [] }),
+      status: vi.fn().mockResolvedValue({ available: false, sendingAddress: null, contacts: [] }),
       start: vi.fn(),
       stop: vi.fn(),
     },
@@ -847,7 +845,9 @@ describe("BotSettings email outreach", () => {
       container.querySelector<HTMLTextAreaElement>('[data-testid="email-outreach-brief"]'),
       "Ask about the 499 plan.",
     );
-    const start = container.querySelector<HTMLButtonElement>('[data-testid="email-outreach-start"]');
+    const start = container.querySelector<HTMLButtonElement>(
+      '[data-testid="email-outreach-start"]',
+    );
     await act(async () => {
       start?.click();
     });

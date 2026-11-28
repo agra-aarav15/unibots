@@ -1,16 +1,11 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import {
-  createModels,
-  normalizeContext,
-  type AssistantMessage,
-} from "@earendil-works/pi-ai";
+import { type AssistantMessage, createModels, normalizeContext } from "@earendil-works/pi-ai";
 import { CLI_PROVIDER_ID } from "@unibot/contracts";
 import { afterEach, describe, expect, it } from "vitest";
 import { resolveCliProgram, splitCliTemplate, substituteCliTemplate } from "./cli-command.js";
 import { buildModelConnectPlaintext, modelCredentialDto } from "./model-connect.js";
-import { parseModelSecret, secretValuesToRedact } from "./pi-oauth.js";
 import {
   CLI_CATALOG_MODEL_ID,
   createAnsiStripper,
@@ -18,6 +13,7 @@ import {
   registerCliRuntime,
   renderCliPrompt,
 } from "./pi-cli-provider.js";
+import { parseModelSecret, secretValuesToRedact } from "./pi-oauth.js";
 
 const directories: string[] = [];
 
@@ -33,7 +29,8 @@ function fixture(files: Record<string, string>): string {
 }
 
 afterEach(() => {
-  for (const directory of directories.splice(0)) rmSync(directory, { recursive: true, force: true });
+  for (const directory of directories.splice(0))
+    rmSync(directory, { recursive: true, force: true });
 });
 
 /** Reads the prompt from the first argument, or from standard input when there is none. */
@@ -234,9 +231,9 @@ describe("connecting a command", () => {
   });
 
   it("requires a command and a model at the connect boundary", () => {
-    expect(() =>
-      buildModelConnectPlaintext({ provider: CLI_PROVIDER_ID, modelId: "cli" }),
-    ).toThrow(/command is required/i);
+    expect(() => buildModelConnectPlaintext({ provider: CLI_PROVIDER_ID, modelId: "cli" })).toThrow(
+      /command is required/i,
+    );
     expect(() =>
       buildModelConnectPlaintext({ provider: CLI_PROVIDER_ID, command: "run {{prompt}}" }),
     ).toThrow(/Model id is required/i);
@@ -251,7 +248,12 @@ describe("connecting a command", () => {
     });
     expect(
       modelCredentialDto(
-        { id: "credential-fixture", provider: CLI_PROVIDER_ID, label: "claurst", defaultModel: "claurst" },
+        {
+          id: "credential-fixture",
+          provider: CLI_PROVIDER_ID,
+          label: "claurst",
+          defaultModel: "claurst",
+        },
         plaintext,
       ),
     ).toMatchObject({

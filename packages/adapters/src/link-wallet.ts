@@ -1,3 +1,4 @@
+import Link, { getDuplicateSpendRequest, LinkApiError } from "@stripe/link-sdk";
 import type {
   AdapterContext,
   AdapterDescriptor,
@@ -17,7 +18,6 @@ import type {
 } from "@unibot/adapter-kit";
 import { PaymentWalletDisconnected, PaymentWalletRequestRejected } from "@unibot/adapter-kit";
 import { abortableDelay } from "@unibot/core";
-import Link, { getDuplicateSpendRequest, LinkApiError } from "@stripe/link-sdk";
 import {
   readStripeChargeChallenge,
   stripeChargeAuthorization,

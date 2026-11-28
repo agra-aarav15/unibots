@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { cn } from "./lib/utils.js";
 
 /**
@@ -34,7 +34,9 @@ function useRevealed(delayMs?: number) {
     return () => observer.disconnect();
   }, []);
   const style =
-    delayMs && delayMs > 0 ? ({ "--unibot-reveal-delay": `${delayMs}ms` } as CSSProperties) : undefined;
+    delayMs && delayMs > 0
+      ? ({ "--unibot-reveal-delay": `${delayMs}ms` } as CSSProperties)
+      : undefined;
   return { ref, shown, style };
 }
 

@@ -1,8 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ScratchpadItem } from "@unibot/contracts";
 import { fetchFresh, writeSaved } from "@unibot/core/query";
 import { Button, Checkbox, Input } from "@unibot/ui-web";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, X } from "lucide-react";
 import { useState } from "react";
 import { useSpaceQueries } from "../lib/query";

@@ -1,6 +1,6 @@
 import { I18nProvider } from "@lingui/react";
-import type { MessageBlock, ThreadMessage } from "@unibot/contracts";
 import { QueryClientProvider } from "@tanstack/react-query";
+import type { MessageBlock, ThreadMessage } from "@unibot/contracts";
 import { useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { bootstrapI18n, i18n } from "../../src/lib/i18n";

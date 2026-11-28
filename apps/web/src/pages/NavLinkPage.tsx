@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
+import { useQuery } from "@tanstack/react-query";
 import { navLinkSandbox } from "@unibot/contracts";
 import { buttonVariants } from "@unibot/ui-web";
-import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft } from "lucide-react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { PageLoading } from "../components/PageLoading";

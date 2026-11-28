@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { Me, ModelHeaderRow, SettingsScope, ThinkingLevel } from "@unibot/contracts";
 import {
   CLI_PROVIDER_ID,
@@ -33,7 +34,6 @@ import {
   savedCompatibleModelIds,
 } from "@unibot/core";
 import { fetchFresh } from "@unibot/core/query";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useCopyText } from "../../lib/copy-text";
 import { providerDisplayName } from "../../lib/localized-provider-hint";

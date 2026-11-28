@@ -1,7 +1,7 @@
 import "./zod-config";
 import "./monitoring-bootstrap";
-import { BotAvatarActivityProvider, Toaster, TooltipProvider } from "@unibot/ui-web";
 import { QueryClientProvider } from "@tanstack/react-query";
+import { BotAvatarActivityProvider, Toaster, TooltipProvider } from "@unibot/ui-web";
 import { StrictMode, useEffect, useLayoutEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, useLocation } from "react-router-dom";
@@ -63,30 +63,30 @@ async function start() {
   await hydrateQueryCache(queryClient);
   startQueryCachePersistence(queryClient);
   createRoot(document.getElementById("root")!, { onCaughtError: reportCaughtReactError }).render(
-  <StrictMode>
-    <PerformanceProbe />
-    <AppearanceSync />
-    <I18nBootstrap>
-      {/* Router state updates must not be transitions: under sustained urgent
+    <StrictMode>
+      <PerformanceProbe />
+      <AppearanceSync />
+      <I18nBootstrap>
+        {/* Router state updates must not be transitions: under sustained urgent
           updates (SSE churn while a run streams) a pending navigation is
           preempted indefinitely — useSearchParams/useParams then keep serving
           the stale location, so deep links (?m=) and thread switches never
           land while the URL already moved. */}
-      <BrowserRouter useTransitions={false}>
-        <ClientUpdateOnNavigate />
-        <QueryClientProvider client={queryClient}>
-          <DesktopUpdatesProvider>
-            <TooltipProvider>
-              <BotAvatarActivityProvider source={webLogoAvatarActivity}>
-                <App />
-              </BotAvatarActivityProvider>
-            </TooltipProvider>
-            <Toaster />
-          </DesktopUpdatesProvider>
-        </QueryClientProvider>
-      </BrowserRouter>
-    </I18nBootstrap>
-  </StrictMode>,
+        <BrowserRouter useTransitions={false}>
+          <ClientUpdateOnNavigate />
+          <QueryClientProvider client={queryClient}>
+            <DesktopUpdatesProvider>
+              <TooltipProvider>
+                <BotAvatarActivityProvider source={webLogoAvatarActivity}>
+                  <App />
+                </BotAvatarActivityProvider>
+              </TooltipProvider>
+              <Toaster />
+            </DesktopUpdatesProvider>
+          </QueryClientProvider>
+        </BrowserRouter>
+      </I18nBootstrap>
+    </StrictMode>,
   );
 }
 

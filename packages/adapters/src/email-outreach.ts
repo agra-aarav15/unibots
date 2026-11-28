@@ -19,8 +19,10 @@ export const EMAIL_OUTREACH_WINDOW_MS = 24 * 60 * 60 * 1_000;
 export const EMAIL_OUTREACH_INVALID_ADDRESS = "That does not look like an email address.";
 export const EMAIL_OUTREACH_EMPTY_BRIEF = "Write a line about what to send first.";
 export const EMAIL_OUTREACH_BRIEF_TOO_LONG = `Keep it under ${EMAIL_OUTREACH_BRIEF_MAX_CHARS} characters.`;
-export const EMAIL_OUTREACH_ALREADY_STARTED = "That address already has a conversation with this bot.";
-export const EMAIL_OUTREACH_SUPPRESSED = "That address asked us to stop, so we will not email it again.";
+export const EMAIL_OUTREACH_ALREADY_STARTED =
+  "That address already has a conversation with this bot.";
+export const EMAIL_OUTREACH_SUPPRESSED =
+  "That address asked us to stop, so we will not email it again.";
 
 export type EmailOutreachError = { error: string };
 
@@ -196,7 +198,9 @@ export async function suppressEmailContact(
 }
 
 function emailUnsubscribeToken(secret: string, contactId: string): string {
-  return createHmac("sha256", secret).update(`email-outreach-unsubscribe:${contactId}`).digest("base64url");
+  return createHmac("sha256", secret)
+    .update(`email-outreach-unsubscribe:${contactId}`)
+    .digest("base64url");
 }
 
 export function emailUnsubscribeUrl(origin: string, secret: string, contactId: string): string {

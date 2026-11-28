@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { buttonVariants } from "@unibot/ui-web";
 import { useQuery } from "@tanstack/react-query";
+import { buttonVariants } from "@unibot/ui-web";
 import { ChevronLeft } from "lucide-react";
 import { Link, Navigate } from "react-router-dom";
 import { PageLoading } from "../components/PageLoading";

@@ -1,7 +1,7 @@
 import { I18nProvider } from "@lingui/react";
+import { QueryClientProvider } from "@tanstack/react-query";
 import type { Bot, Me, ModelCatalogEntry } from "@unibot/contracts";
 import { defaultCronPreset } from "@unibot/core";
-import { QueryClientProvider } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { AskCard } from "../../src/components/AskCard";

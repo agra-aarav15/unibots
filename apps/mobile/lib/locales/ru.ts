@@ -1,11 +1,12 @@
 export const RU_MESSAGES: Record<string, string> = {
-  "Command": "Команда",
+  Command: "Команда",
   "Command to run": "Команда для запуска",
   "Connect command": "Подключить команду",
-  "Folder": "Папка",
+  Folder: "Папка",
   "Model name": "Имя модели",
   "Working folder": "Рабочая папка",
-  "Use {prompt} for the message and {model} for the model name.": "Используйте {prompt} для сообщения и {model} для имени модели.",
+  "Use {prompt} for the message and {model} for the model name.":
+    "Используйте {prompt} для сообщения и {model} для имени модели.",
   "How other bots see it": "Как его видят другие боты",
   "Share to": "Отправить в",
   "{count} files": "Файлов: {count}",

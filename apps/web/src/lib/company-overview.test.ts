@@ -91,7 +91,14 @@ describe("summarizeBoard", () => {
 
   it("returns zero counts for a board with no tickets", () => {
     const summary = summarizeBoard(BOARD, []);
-    expect(summary.counts).toEqual({ todo: 0, doing: 0, review: 0, blocked: 0, done: 0, closed: 0 });
+    expect(summary.counts).toEqual({
+      todo: 0,
+      doing: 0,
+      review: 0,
+      blocked: 0,
+      done: 0,
+      closed: 0,
+    });
     expect(summary.open).toEqual([]);
   });
 });

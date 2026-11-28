@@ -35,6 +35,7 @@ const CLI_STDERR_LIMIT = 4_096;
 /** An agent CLI can think for minutes; only a wedged process hits this. */
 export const CLI_DEFAULT_TIMEOUT_MS = 15 * 60_000;
 
+// biome-ignore lint/suspicious/noControlCharactersInRegex: ANSI escape sequences are the input
 const ANSI_PATTERN = /[\u001B\u009B][[\]()#;?]*(?:\d{1,4}(?:;\d{0,4})*)?[0-9A-ORZcf-nqry=><]/g;
 
 /** Terminal colour the CLI adds for a human at a prompt is not part of the answer. */
@@ -43,6 +44,7 @@ export function createAnsiStripper(): (chunk: string) => string {
   return (chunk) => {
     const text = held + chunk;
     // A chunk can end inside an escape sequence; hold it back rather than print half of it.
+    // biome-ignore lint/suspicious/noControlCharactersInRegex: ANSI escape sequences are the input
     const tail = /\u001B\[[\d;]*$/.exec(text);
     held = tail ? tail[0] : "";
     const body = tail ? text.slice(0, tail.index) : text;

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import { ChatMarkdown } from "@unibot/chat-ui/web";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ChatMarkdown } from "@unibot/chat-ui/web";
 import type { ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";

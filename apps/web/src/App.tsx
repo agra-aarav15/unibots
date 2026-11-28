@@ -12,7 +12,15 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { Link, Navigate, Outlet, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+  useLocation,
+  useSearchParams,
+} from "react-router-dom";
 import { LoadingState } from "./components/ai/primitives";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { MarkdownLinkPrompt } from "./components/markdown-link-prompt";
@@ -271,8 +279,22 @@ function SessionApp() {
                 <Route path="/app/artifacts" element={<ArtifactsPage />} />
                 <Route path="/app/artifacts/:artifactId" element={<ArtifactsPage />} />
                 {/* Registered even before the capability arrives, so a cold deep link is not read as a bot id. */}
-                <Route path="/app/board" element={<BoardGate><BoardPage /></BoardGate>} />
-                <Route path="/app/home" element={<BoardGate><HomePage /></BoardGate>} />
+                <Route
+                  path="/app/board"
+                  element={
+                    <BoardGate>
+                      <BoardPage />
+                    </BoardGate>
+                  }
+                />
+                <Route
+                  path="/app/home"
+                  element={
+                    <BoardGate>
+                      <HomePage />
+                    </BoardGate>
+                  }
+                />
                 <Route path="/app/x/:linkId" element={<NavLinkPage />} />
                 <Route path="/app/:botId" element={<ShellPage />} />
               </Route>

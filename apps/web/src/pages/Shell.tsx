@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useQuery } from "@tanstack/react-query";
 import type {
   AgentSkillCatalogEntry,
   Bot,
@@ -20,7 +21,6 @@ import { fetchFresh, writeSaved } from "@unibot/core/query";
 import type { GroupAvatarMember } from "@unibot/ui-web";
 import { Button } from "@unibot/ui-web";
 import { useIsMobile } from "@unibot/ui-web/hooks/use-mobile";
-import { useQuery } from "@tanstack/react-query";
 import { Lock, Monitor, Moon, Plug, Plus, ScrollText, Sun, Users } from "lucide-react";
 import {
   Suspense,
@@ -53,10 +53,10 @@ import {
 } from "../lib/composer-enter-to-send-pref";
 import { computersAreUnavailable } from "../lib/computer-sandbox";
 import { desktopBridge } from "../lib/desktop";
-import { markAfterPaint, markOnce } from "../lib/performance";
-import { usePreloadRecoveryState } from "../lib/preload-recovery";
 import { lastQueryUser } from "../lib/last-user";
 import { useLocalOwner } from "../lib/local-owner";
+import { markAfterPaint, markOnce } from "../lib/performance";
+import { usePreloadRecoveryState } from "../lib/preload-recovery";
 import { lastChatKey, lastChatOf, queryClient, spaceQueries, spaceSeedKey } from "../lib/query";
 import { rightPanelStorageKey } from "../lib/right-panel-state";
 import { createSpaceRpc, selectedSpaceId, selectSpace } from "../lib/rpc";

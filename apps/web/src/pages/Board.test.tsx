@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type * as UiWeb from "@unibot/ui-web";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type * as UiWeb from "@unibot/ui-web";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";

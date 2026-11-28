@@ -1202,7 +1202,8 @@ export const builtinAgentTools: ConnectorTool[] = [
   },
   {
     name: "payment_status",
-    description: "Check whether the owner has confirmed a payment. Call it before promising delivery.",
+    description:
+      "Check whether the owner has confirmed a payment. Call it before promising delivery.",
     inputSchema: {
       type: "object",
       properties: {

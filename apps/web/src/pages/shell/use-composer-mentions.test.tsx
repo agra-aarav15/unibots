@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { Bot, Routine } from "@unibot/contracts";
 import { QueryClientProvider } from "@tanstack/react-query";
+import type { Bot, Routine } from "@unibot/contracts";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, expect, it, vi } from "vitest";

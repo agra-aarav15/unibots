@@ -1,13 +1,18 @@
 import { Trans } from "@lingui/react/macro";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import type { RunActivityRow, SpaceBot, TicketStatus } from "@unibot/contracts";
 import { TICKET_STATUSES } from "@unibot/contracts";
 import { Badge, Button, Reveal, SpotlightCard } from "@unibot/ui-web";
-import { useQueries, useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { PaymentsPanel } from "../components/PaymentsPanel";
 import { activityPreview } from "../lib/activity-list-filters";
-import { blockedTickets, summarizeBoard, splitRuns, type BoardSummary } from "../lib/company-overview";
+import {
+  type BoardSummary,
+  blockedTickets,
+  splitRuns,
+  summarizeBoard,
+} from "../lib/company-overview";
 import { useSpaceQueries } from "../lib/query";
 import { formatRelativeTime } from "../lib/relative-time";
 import { useTicketStatusLabels } from "../lib/ticket-status";

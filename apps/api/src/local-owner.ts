@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import { bootstrapUserSpace } from "@unibot/db";
 import type { PrismaClient } from "@unibot/db";
+import { bootstrapUserSpace } from "@unibot/db";
 
 /**
  * `AUTH_MODE=local`: the machine this server runs on is the identity. One owner is provisioned on

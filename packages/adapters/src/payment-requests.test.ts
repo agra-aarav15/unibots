@@ -45,7 +45,13 @@ function fakePrisma(options: { payeeId?: string | null; tickets?: string[] } = {
       findUnique: async ({ where }: { where: { id: string } }) => ({
         paymentsUpiId: spaces.get(where.id) ?? null,
       }),
-      update: async ({ where, data }: { where: { id: string }; data: { paymentsUpiId: string | null } }) => {
+      update: async ({
+        where,
+        data,
+      }: {
+        where: { id: string };
+        data: { paymentsUpiId: string | null };
+      }) => {
         spaces.set(where.id, data.paymentsUpiId);
         return { paymentsUpiId: data.paymentsUpiId };
       },
@@ -57,7 +63,12 @@ function fakePrisma(options: { payeeId?: string | null; tickets?: string[] } = {
     paymentRequest: {
       create: async ({ data }: { data: Omit<Row, "id" | "createdAt" | "updatedAt"> }) => {
         counter += 1;
-        const row: Row = { ...data, id: `pr-${counter}`, createdAt: new Date(), updatedAt: new Date() };
+        const row: Row = {
+          ...data,
+          id: `pr-${counter}`,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        };
         rows.push(row);
         return withBot(row);
       },
@@ -93,7 +104,9 @@ function fakePrisma(options: { payeeId?: string | null; tickets?: string[] } = {
         return { count: matched.length };
       },
       findFirst: async ({ where }: { where: { id: string; spaceId: string } }) => {
-        const row = rows.find((candidate) => candidate.id === where.id && candidate.spaceId === where.spaceId);
+        const row = rows.find(
+          (candidate) => candidate.id === where.id && candidate.spaceId === where.spaceId,
+        );
         return row ? withBot(row) : null;
       },
     },
@@ -135,7 +148,11 @@ describe("createPaymentRequest", () => {
 
   it("keeps the currency it was given", async () => {
     const { deps } = fakePrisma({ payeeId: "owner@bank" });
-    const request = await createPaymentRequest(deps, { ...base, amountMinor: 1200, currency: "usd" });
+    const request = await createPaymentRequest(deps, {
+      ...base,
+      amountMinor: 1200,
+      currency: "usd",
+    });
     expect(request.currency).toBe("USD");
   });
 });
@@ -157,7 +174,12 @@ describe("decidePaymentRequest", () => {
     expect(verified.note).toBe("UPI ref 123");
 
     await expect(
-      decidePaymentRequest(deps, { spaceId: "space-1", id: created.id, userId: "user-1", status: "rejected" }),
+      decidePaymentRequest(deps, {
+        spaceId: "space-1",
+        id: created.id,
+        userId: "user-1",
+        status: "rejected",
+      }),
     ).rejects.toThrow(PAYMENT_NOT_PENDING);
   });
 });
@@ -168,19 +190,36 @@ describe("payee and listing", () => {
     expect(await setPaymentPayee(deps, { spaceId: "space-1", payeeId: "  me@upi  " })).toEqual({
       payeeId: "me@upi",
     });
-    expect(await setPaymentPayee(deps, { spaceId: "space-1", payeeId: "   " })).toEqual({ payeeId: null });
+    expect(await setPaymentPayee(deps, { spaceId: "space-1", payeeId: "   " })).toEqual({
+      payeeId: null,
+    });
     expect(await getPaymentPayee(deps, "space-1")).toEqual({ payeeId: null });
   });
 
   it("filters by status, reference and ticket", async () => {
     const { deps } = fakePrisma({ payeeId: "owner@bank", tickets: ["ticket-1"] });
-    const one = await createPaymentRequest(deps, { ...base, amountMinor: 100, ticketId: "ticket-1" });
+    const one = await createPaymentRequest(deps, {
+      ...base,
+      amountMinor: 100,
+      ticketId: "ticket-1",
+    });
     await createPaymentRequest(deps, { ...base, amountMinor: 200 });
-    await decidePaymentRequest(deps, { spaceId: "space-1", id: one.id, userId: "u", status: "verified" });
+    await decidePaymentRequest(deps, {
+      spaceId: "space-1",
+      id: one.id,
+      userId: "u",
+      status: "verified",
+    });
 
-    expect((await listPaymentRequests(deps, { spaceId: "space-1", status: "pending" })).length).toBe(1);
-    expect((await listPaymentRequests(deps, { spaceId: "space-1", reference: one.reference })).length).toBe(1);
-    expect((await listPaymentRequests(deps, { spaceId: "space-1", ticketId: "ticket-1" })).length).toBe(1);
+    expect(
+      (await listPaymentRequests(deps, { spaceId: "space-1", status: "pending" })).length,
+    ).toBe(1);
+    expect(
+      (await listPaymentRequests(deps, { spaceId: "space-1", reference: one.reference })).length,
+    ).toBe(1);
+    expect(
+      (await listPaymentRequests(deps, { spaceId: "space-1", ticketId: "ticket-1" })).length,
+    ).toBe(1);
   });
 });
 
