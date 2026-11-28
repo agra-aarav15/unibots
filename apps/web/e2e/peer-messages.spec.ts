@@ -339,6 +339,7 @@ test("answers a message sent while the bot works on another bot's request", asyn
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
+  const chiefId = activeBotId(page);
   const researcher = await rpc<{ id: string }>(page, "bots/create", {
     name: "Researcher",
     description: "",
@@ -396,9 +397,10 @@ test("answers a message sent while the bot works on another bot's request", asyn
   await expect(answer).toBeVisible({ timeout: 60_000 });
   await captureScreenshot(page, testInfo, "peer-busy-answer-inline");
 
-  // Only Chief's request goes back to Chief, not the answer to the user.
-  await page.goto("/app");
-  await page.waitForURL(/\/app\/[^/]+$/);
+  // Only Chief's request goes back to Chief, not the answer to the user. `/app` reopens the
+  // last chat, which is Researcher's, so open Chief's thread explicitly.
+  await page.goto(`/app/${chiefId}`);
+  await page.waitForURL(new RegExp(`/app/${chiefId}$`));
   // Chief relays Researcher's result as its own reply; the result's marker merges into the
   // "Messaged Researcher" receipt.
   const chiefTranscript = page.getByTestId("transcript");
