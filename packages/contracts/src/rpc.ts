@@ -82,6 +82,7 @@ import {
   CreateSpaceInvitationInput,
   CustomerChatLinkSchema,
   DeploymentSettingsSchema,
+  EmailOutreachStatusSchema,
   ExportManifestSchema,
   ExternalConversationPolicySchema,
   GroupDetailSchema,
@@ -726,6 +727,17 @@ export const appContract = {
     /** Mints the link, replacing any previous one, so a leaked link can be rotated away. */
     rotate: oc.input(botId).output(CustomerChatLinkSchema),
     revoke: oc.input(botId).output(CustomerChatLinkSchema),
+  },
+  emailOutreach: {
+    status: oc.input(botId).output(EmailOutreachStatusSchema),
+    /** Emails someone who has not written first: the owner names the address and what to say. */
+    start: oc
+      .input(z.object({ botId: Id, address: z.string().min(1), brief: z.string().min(1) }))
+      .output(z.object({ address: z.string() })),
+    /** Stops emailing an address the bot reached out to. */
+    stop: oc
+      .input(z.object({ botId: Id, address: z.string().min(1) }))
+      .output(z.object({ ok: z.literal(true) })),
   },
   memory: {
     list: oc

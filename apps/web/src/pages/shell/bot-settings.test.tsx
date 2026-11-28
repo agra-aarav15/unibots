@@ -21,6 +21,11 @@ vi.mock("../../lib/rpc", () => {
       rotate: vi.fn(),
       revoke: vi.fn(),
     },
+    emailOutreach: {
+      status: vi.fn(async () => ({ available: false, sendingAddress: null, contacts: [] })),
+      start: vi.fn(),
+      stop: vi.fn(),
+    },
   };
   return {
     rpc,

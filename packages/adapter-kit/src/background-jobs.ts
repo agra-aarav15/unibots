@@ -25,6 +25,7 @@ const payloadSchemas = {
   "history.compact": z.object({ threadId: z.string().min(1) }),
   "memory.curate": z.object({ runId: z.string().min(1) }),
   "messaging.deliver": z.object({ runId: z.string().min(1).optional() }),
+  "email.deliver": z.object({ runId: z.string().min(1).optional() }),
   "messaging.credential-cleanup": z.object({
     installationId: z.string().min(1),
     ref: z.string().min(1),
@@ -166,6 +167,15 @@ export function messagingDeliverJob(runId?: string, availableAt?: Date): Backgro
     name: "messaging.deliver",
     payload: runId ? { runId } : {},
     replaceKey: `messaging.deliver:${runId ?? "drain"}`,
+    ...(availableAt ? { availableAt } : {}),
+  };
+}
+
+export function emailDeliverJob(runId?: string, availableAt?: Date): BackgroundJob {
+  return {
+    name: "email.deliver",
+    payload: runId ? { runId } : {},
+    replaceKey: `email.deliver:${runId ?? "drain"}`,
     ...(availableAt ? { availableAt } : {}),
   };
 }

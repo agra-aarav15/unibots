@@ -426,6 +426,7 @@ model Space {
   tickets                     Ticket[]
   paymentRequests             PaymentRequest[]
   customerChatLinks           CustomerChatLink[]
+  emailContacts               EmailContact[]
   ticketComments              TicketComment[]
   invitations                 Invitation[]
   agentSkillSpaces            AgentSkillSpace[]
@@ -688,6 +689,7 @@ model Bot {
   botSecrets BotSecret[]
   paymentRequests PaymentRequest[]
   customerChatLink CustomerChatLink?
+  emailContacts EmailContact[]
   assignedTickets   Ticket[]          @relation("TicketAssigneeBot")
   createdTickets    Ticket[]          @relation("TicketCreatorBot")
   ticketComments    TicketComment[]   @relation("TicketCommentAuthorBot")
@@ -1795,6 +1797,63 @@ model CustomerChat {
 
   @@unique([linkId, visitorId])
   @@map("customer_chats")
+}
+
+/// One person a bot emailed first, without them writing first. Kept so a reply threads back to the
+/// right conversation, an opt-out is honoured, and one address cannot run a bot without bound.
+model EmailContact {
+  id              String    @id @default(cuid())
+  spaceId         String
+  space           Space     @relation(fields: [spaceId], references: [id], onDelete: Cascade)
+  /// The bot that reached out. Replies come back to it.
+  botId           String
+  bot             Bot       @relation(fields: [botId], references: [id], onDelete: Cascade)
+  /// Who asked for the outreach: their messages are attributed to them, as a linked chat is.
+  userId          String
+  /// The recipient's address, lowercased, so one person is one contact however it was typed.
+  address         String
+  /// The thread's subject. The first email uses it as is; later ones reply with "Re: ".
+  subject         String?
+  /// The Message-ID of the last message either way, quoted so the next email stays threaded.
+  lastMessageId   String?
+  lastReplyAt     DateTime?
+  /// Set when the person asks us to stop. A suppressed address is never emailed again.
+  optedOutAt      DateTime?
+  /// Emails sent in the current window, which bounds how fast one address can make a bot run.
+  sentCount       Int       @default(0)
+  windowStartedAt DateTime  @default(now())
+  lastSentAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  outbound        EmailOutbound[]
+
+  @@unique([spaceId, address])
+  @@index([spaceId, botId])
+  @@map("email_contacts")
+}
+
+/// The outbox for bot replies sent over email, mirroring messaging_outbound: a row is written once
+/// a run's messages are durable and cleared when the provider accepts the email.
+model EmailOutbound {
+  id              String       @id @default(cuid())
+  idempotencyKey  String       @unique
+  contactId       String
+  contact         EmailContact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  subject         String
+  body            String
+  /// The Message-ID this replies to, sent as In-Reply-To so the chain stays together.
+  inReplyTo       String?
+  status          String       @default("pending")
+  attempts        Int          @default(0)
+  nextAttemptAt   DateTime?
+  /// The Message-ID the provider assigned or we generated, kept to thread the next reply.
+  messageId       String?
+  sourceMessageId String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([status, nextAttemptAt])
+  @@map("email_outbound")
 }
 
 model AgentConnection {

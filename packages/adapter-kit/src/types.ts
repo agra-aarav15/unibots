@@ -757,6 +757,7 @@ export interface BackgroundJobPayloads {
   /** Refresh a bot's durable memory and the user's profile after a direct conversation. */
   "memory.curate": { runId: string };
   "messaging.deliver": { runId?: string };
+  "email.deliver": { runId?: string };
   "messaging.credential-cleanup": { installationId: string; ref: string };
   /** Reconcile durable remote-agent intent; scope is loaded from the database. */
   "cloud_agent.poll": { agentId: string };
@@ -974,6 +975,32 @@ export interface MessagingOutboundStatus {
 }
 
 export type MessagingInboundEvent = MessagingInboundMessage | MessagingOutboundStatus;
+
+/** One inbound email after a forwarder's webhook has been verified and parsed. */
+export interface InboundEmailMessage {
+  provider: string;
+  /** Per-message provider id; drives replay-safe client nonces downstream. */
+  providerEventId: string;
+  /** Sender address as the mail headers carried it. */
+  from: string;
+  /** Sender display name when the headers carried one. */
+  fromLabel: string | null;
+  /** The address the mail was delivered to: our own outreach address. */
+  to: string;
+  subject: string;
+  /** Plain-text body, without the replied-to quote when the forwarder strips it. */
+  text: string;
+  /** RFC 5322 Message-ID of this email. */
+  messageId: string | null;
+  /** The Message-ID this replies to, when it is a reply. */
+  inReplyTo: string | null;
+  references: string[];
+}
+
+/** One mail-forwarding provider behind the inbound-email surface. */
+export interface InboundEmailPlatformDescriptor {
+  provider: string;
+}
 
 export interface WebSearchCapabilities {
   search: boolean;

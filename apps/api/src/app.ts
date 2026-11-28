@@ -38,6 +38,8 @@ import {
   ComposioConnector,
   contentKeyProviderFromEnv,
   createAgentHomeStore,
+  PiAgentRuntime,
+  ScriptedAgentRuntime,
   createArtifactStore,
   createBackgroundJobHandlers,
   createCloudAgentConnection,
@@ -54,6 +56,7 @@ import {
   createRunSandbox,
   createRunSecretWriter,
   createSecretStore,
+  createSignedInboundEmailSurface,
   createTicketChangeNotifier,
   createWebProvider,
   deploymentModelUsageLookup,
@@ -71,7 +74,6 @@ import {
   McpConnector,
   McpOAuthBroker,
   messagingPlatformsFromEnv,
-  PiAgentRuntime,
   PiOAuthLogins,
   PipedreamConnector,
   PostgresRealtimeFanout,
@@ -83,9 +85,9 @@ import {
   reconcileCloudAgents,
   reconcileComputerUpdates,
   reconcilePurchases,
+  recordEmailReply,
   removePiUserSessions,
   resolveDeploymentModel,
-  ScriptedAgentRuntime,
   SpaceMemoryProviderResolver,
   StripeBillingProvider,
   sandboxProviderOptionsFromEnv,
@@ -157,10 +159,11 @@ import {
   withClientIp,
 } from "./client-ip.js";
 import { cspReportRoutes } from "./csp-report.js";
+import { customerChatRoutes } from "./customer-chat.js";
 import { mountDiagramScript } from "./diagram-script.js";
 import { configuredEmailProvider } from "./email.js";
+import { emailOutreachUnsubscribeRoutes, mountEmailWebhookRoutes } from "./email-inbound.js";
 import type { AppEnv } from "./env.js";
-import { customerChatRoutes } from "./customer-chat.js";
 import { loadEnv } from "./env.js";
 import { healthRoutes } from "./health.js";
 import { createLocalOwnerLookup } from "./local-owner.js";
@@ -460,6 +463,29 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     );
   }
   const email: TransactionalEmailProvider | undefined = configuredEmail ?? localEmailEmulator;
+  // Outreach needs a mail provider; the from-address is what the person sees, and the API origin
+  // is where their unsubscribe link points. The inbound surface is separate: it exists only when a
+  // forwarder signing secret is set.
+  const emailDeliveryConfig = email
+    ? {
+        email,
+        from: env.emailFrom ?? "unibot@localhost",
+        origin: env.apiUrl,
+        secret: env.authSecret,
+      }
+    : undefined;
+  const inboundEmail =
+    email && env.emailInboundSecret
+      ? createSignedInboundEmailSurface({
+          provider: env.emailInboundProvider ?? "email",
+          secret: env.emailInboundSecret,
+        })
+      : undefined;
+  if (inboundEmail) {
+    inboundEmail.onInbound(async (message) => {
+      await recordEmailReply({ prisma, events, jobs }, message);
+    });
+  }
   const onEmailError = (error: unknown) =>
     getLogger().error("transactional email delivery failed", error);
   const stripeBilling = stripeBillingConfigFromEnv(env);
@@ -693,6 +719,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     deploymentModelKey: env.deploymentModelKey,
     deploymentModelConfigured: env.deploymentModelConfigured,
     messaging,
+    emailDelivery: emailDeliveryConfig,
     cloudAgent,
     paymentWallet,
   });
@@ -764,6 +791,7 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     modelConnectionCheck: env.agentRuntime === "pi" ? verifyModelServesAgents : undefined,
     artifacts,
     email,
+    emailOutreach: emailDeliveryConfig ? { from: emailDeliveryConfig.from } : undefined,
     onEmailError,
     dataDir: env.dataDir,
     billing,
@@ -904,10 +932,15 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
     ["/api/auth/*", "authentication"],
     ["/api/v1/bots/*", "bot webhook"],
     ["/api/v1/messaging/*", "messaging webhook"],
+    ["/api/v1/email/*", "email webhook"],
     ["/api/v1/phone/*", "messaging webhook"],
   ] as const) {
     app.use(path, (_c, next) => runAsSystem(reason, next));
   }
+  // One-click opt-out for people a bot emailed first, and the forwarder webhook that brings their
+  // replies back. Mounted under the system-context middleware above; each path also self-wraps.
+  app.route("/", emailOutreachUnsubscribeRoutes({ prisma, secret: env.authSecret }));
+  if (inboundEmail) mountEmailWebhookRoutes(app, { inboundEmail });
   app.on(["GET", "POST"], "/api/auth/*", async (c) => {
     const path = new URL(c.req.url).pathname.replace("/api/auth", "");
     if (isBlockedAuthPath(path)) {
