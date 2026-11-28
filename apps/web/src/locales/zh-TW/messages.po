@@ -1153,6 +1153,7 @@ msgstr "無法讀取影像"
 #: src/components/integrations/plugin-marketplace.tsx
 #: src/components/markdown-link-prompt.tsx
 #: src/components/PasskeySettings.tsx
+#: src/components/PaymentsPanel.tsx
 #: src/components/teach/TeachComputerOverlay.tsx
 #: src/components/VaultSettings.tsx
 #: src/pages/AccountSettingsOverlay.tsx
@@ -1205,6 +1206,10 @@ msgstr "候選規則"
 msgid "Card view"
 msgstr "卡片檢視"
 
+#: src/components/PaymentsPanel.tsx
+msgid "Change"
+msgstr ""
+
 #: src/pages/ModelRoleSettings.tsx
 msgid "Change {name}"
 msgstr "更改 {name}"
@@ -1220,6 +1225,10 @@ msgstr "更換模型"
 #: src/pages/AccountSettingsOverlay.tsx
 msgid "Change password"
 msgstr "修改密碼"
+
+#: src/components/PaymentsPanel.tsx
+msgid "Change where customers pay"
+msgstr ""
 
 #: src/pages/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -1604,6 +1613,10 @@ msgstr "連線 {selectedProviderName}"
 #: src/pages/MessagingSettingsPanel.tsx
 msgid "Connect a chat app"
 msgstr "連結聊天應用程式"
+
+#: src/pages/shell/bot-panel.tsx
+msgid "Connect a mail provider to email a customer who has not written first."
+msgstr ""
 
 #: src/pages/Onboarding.tsx
 #: src/pages/shell/composer-error.tsx
@@ -2433,6 +2446,14 @@ msgstr ""
 msgid "Customer support"
 msgstr "客戶支援"
 
+#: src/pages/shell/bot-panel.tsx
+msgid "customer@example.com"
+msgstr ""
+
+#: src/components/PaymentsPanel.tsx
+msgid "Customers pay"
+msgstr ""
+
 #: src/pages/SpaceSettingOverrides.tsx
 msgid "Customize"
 msgstr "自訂"
@@ -2789,9 +2810,17 @@ msgstr "該電子信箱不允許註冊"
 msgid "Email me a code"
 msgstr ""
 
+#: src/pages/shell/bot-panel.tsx
+msgid "Email outreach"
+msgstr ""
+
 #: src/lib/user-error.ts
 msgid "Email verification required"
 msgstr "需要驗證電子信箱"
+
+#: src/pages/shell/bot-panel.tsx
+msgid "Emails send from"
+msgstr ""
 
 #. placeholder {0}: humanizeTool(toolName)
 #: src/pages/shell/bot-panel.tsx
@@ -4005,6 +4034,10 @@ msgstr "給這個例行任務命名"
 msgid "Name your Bot"
 msgstr "為你的機器人命名"
 
+#: src/pages/Home.tsx
+msgid "need you"
+msgstr ""
+
 #: src/lib/roster-status.ts
 msgid "Needs an answer"
 msgstr "需要回覆"
@@ -4379,6 +4412,10 @@ msgstr ""
 #: src/pages/shell/chat-header.tsx
 msgid "Open call"
 msgstr "開啟通話"
+
+#: src/pages/Home.tsx
+msgid "Open chat"
+msgstr ""
 
 #. placeholder {0}: call.botName
 #: src/components/call/CallCard.tsx
@@ -5392,6 +5429,10 @@ msgstr "傳送錄製內容"
 msgid "Send reset link"
 msgstr "傳送重設連結"
 
+#: src/pages/shell/bot-panel.tsx
+msgid "Send the first email"
+msgstr ""
+
 #: src/pages/AccountSettingsOverlay.tsx
 msgid "Send with Enter"
 msgstr "按 Enter 傳送"
@@ -5726,6 +5767,7 @@ msgid "Steps"
 msgstr "步驟"
 
 #: src/pages/RoutineEditor.tsx
+#: src/pages/shell/bot-panel.tsx
 #: src/pages/shell/composer.tsx
 #: src/pages/shell/computer-overlay.tsx
 #: src/pages/shell/message-view.tsx
@@ -5743,6 +5785,10 @@ msgstr "停止朗讀"
 #: src/components/teach/TeachRecordingChrome.tsx
 msgid "Stop teaching"
 msgstr "停止示範"
+
+#: src/pages/shell/bot-panel.tsx
+msgid "Stopped"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/lib/browser-notifications.ts
@@ -6573,6 +6619,10 @@ msgstr "你想讓我先做什麼？"
 msgid "What result will you demonstrate?"
 msgstr "你要示範什麼結果？"
 
+#: src/pages/shell/bot-panel.tsx
+msgid "What should the first email say?"
+msgstr ""
+
 #: src/pages/RoutineEditor.tsx
 msgid "What should this routine do each time it runs?"
 msgstr "每次執行時，這個例行任務應做什麼？"
@@ -6624,6 +6674,10 @@ msgstr "不處理"
 #: src/components/SignupSurvey.tsx
 msgid "Work"
 msgstr "工作"
+
+#: src/pages/Home.tsx
+msgid "working"
+msgstr ""
 
 #: src/pages/model-settings/cli-model-fields.tsx
 msgid "Working folder"
@@ -6685,6 +6739,10 @@ msgstr "你已拒絕"
 msgid "You have control"
 msgstr "你已接管"
 
+#: src/pages/shell/bot-panel.tsx
+msgid "You name each address; the bot writes and sends the first email and keeps the conversation when they reply. Every email offers a one-click way to stop."
+msgstr ""
+
 #: src/components/PaymentsPanel.tsx
 msgid "you@bank"
 msgstr ""
@@ -6730,8 +6788,8 @@ msgid "Your subscription or API key"
 msgstr "你的訂閱或 API 金鑰"
 
 #: src/pages/Welcome.tsx
-msgid "Your team of always-on agents<0/>that you can give real work to."
-msgstr "隨時待命的代理程式團隊<0/>讓你交付實際工作。"
+msgid "Your team of always-on agents that you can give real work to."
+msgstr ""
 
 #: src/lib/user-error.ts
 msgid "Your voice provider is out of credit."

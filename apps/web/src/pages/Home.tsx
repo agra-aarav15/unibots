@@ -1,14 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import type { RunActivityRow, SpaceBot, TicketStatus } from "@unibot/contracts";
 import { TICKET_STATUSES } from "@unibot/contracts";
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@unibot/ui-web";
+import { Badge, Button, Reveal, SpotlightCard } from "@unibot/ui-web";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
@@ -58,13 +51,30 @@ export function HomePage() {
   return (
     <div className="h-full overflow-auto">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-8">
-        <header className="flex items-baseline justify-between gap-4">
-          <h1 className="text-lg font-semibold">
-            <Trans>Company</Trans>
-          </h1>
-          <Button variant="outline" size="sm" onClick={() => navigate("/app/board")}>
-            <Trans>Open board</Trans>
-          </Button>
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-lg font-semibold">
+              <Trans>Company</Trans>
+            </h1>
+            {needsYou.length + blocked.length > 0 ? (
+              <Badge variant="destructive">
+                {needsYou.length + blocked.length} <Trans>need you</Trans>
+              </Badge>
+            ) : null}
+            {working.length > 0 ? (
+              <Badge variant="secondary">
+                {working.length} <Trans>working</Trans>
+              </Badge>
+            ) : null}
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="sm" onClick={() => navigate("/app")}>
+              <Trans>Open chat</Trans>
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => navigate("/app/board")}>
+              <Trans>Open board</Trans>
+            </Button>
+          </div>
         </header>
 
         {failure ? (
@@ -133,12 +143,12 @@ export function HomePage() {
 
 function Section({ title, children }: { title: ReactNode; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-2">
+    <Reveal as="section" className="flex flex-col gap-2">
       <h2 className="text-[12.5px] font-medium uppercase tracking-wide text-muted-foreground/80">
         {title}
       </h2>
       {children}
-    </section>
+    </Reveal>
   );
 }
 
@@ -177,14 +187,14 @@ function BoardCard({
   const { board, counts, open } = summary;
   const marked = TICKET_STATUSES.filter((status) => counts[status] > 0);
   return (
-    <Card>
-      <CardHeader className="flex-row items-center justify-between gap-2">
-        <CardTitle className="text-sm">{board.name}</CardTitle>
+    <SpotlightCard className="rounded-2xl border border-border bg-card text-card-foreground">
+      <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
+        <h3 className="truncate text-sm font-medium">{board.name}</h3>
         <Button variant="ghost" size="sm" onClick={onOpen}>
           <Trans>Open</Trans>
         </Button>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
+      </div>
+      <div className="flex flex-col gap-3 p-4">
         {marked.length === 0 ? (
           <p className="text-[13px] text-muted-foreground">
             <Trans>No tickets yet.</Trans>
@@ -208,7 +218,7 @@ function BoardCard({
             onOpen={onOpen}
           />
         ))}
-      </CardContent>
-    </Card>
+      </div>
+    </SpotlightCard>
   );
 }

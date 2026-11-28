@@ -602,3 +602,48 @@
     transition: none;
   }
 }
+
+/* Reveal, word arrival and the pointer spotlight (src/motion.tsx). */
+.unibot-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--unibot-reveal-delay, 0ms);
+}
+.unibot-reveal[data-reveal="shown"] { opacity: 1; transform: none; }
+.unibot-blurtext-word { display: inline-block; opacity: 0; will-change: opacity, filter, transform; }
+[data-reveal="shown"] .unibot-blurtext-word {
+  animation: unibot-word-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: var(--unibot-word-delay, 0ms);
+}
+@keyframes unibot-word-in {
+  from { opacity: 0; filter: blur(7px); transform: translateY(0.28em); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.unibot-spotlight { position: relative; isolation: isolate; }
+.unibot-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+  background: radial-gradient(
+    240px circle at var(--unibot-spot-x, 50%) var(--unibot-spot-y, 50%),
+    color-mix(in srgb, var(--foreground) 8%, transparent),
+    transparent 68%
+  );
+}
+.unibot-spotlight[data-spotlight="on"]::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .unibot-reveal, [data-reveal="shown"] .unibot-blurtext-word {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none;
+    transition: none;
+  }
+}

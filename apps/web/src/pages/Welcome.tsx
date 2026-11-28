@@ -1,9 +1,10 @@
-import { Trans } from "@lingui/react/macro";
-import { Wordmark } from "@unibot/ui-web";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { BlurText, Reveal, Wordmark } from "@unibot/ui-web";
 import { Link, useNavigate } from "react-router-dom";
 import { WindowChrome } from "./WindowChrome";
 
 export function WelcomePage() {
+  const { t } = useLingui();
   const navigate = useNavigate();
   return (
     <div className="flex min-h-full flex-col bg-background" data-unibot-surface="welcome">
@@ -19,13 +20,12 @@ export function WelcomePage() {
           />
         </h1>
         <p className="max-w-[600px] text-center text-[27px] leading-[1.4] text-foreground/75">
-          <Trans>
-            Your team of always-on agents
-            <br />
-            that you can give real work to.
-          </Trans>
+          <BlurText
+            text={t`Your team of always-on agents that you can give real work to.`}
+            delay={180}
+          />
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <Reveal delay={520} className="flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
             onClick={() => navigate("/sign-up")}
@@ -40,7 +40,7 @@ export function WelcomePage() {
           >
             <Trans>Sign in</Trans>
           </Link>
-        </div>
+        </Reveal>
       </main>
     </div>
   );

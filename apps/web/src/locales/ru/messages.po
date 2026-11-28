@@ -1152,6 +1152,7 @@ msgstr "Не может читать изображения"
 #: src/components/integrations/plugin-marketplace.tsx
 #: src/components/markdown-link-prompt.tsx
 #: src/components/PasskeySettings.tsx
+#: src/components/PaymentsPanel.tsx
 #: src/components/teach/TeachComputerOverlay.tsx
 #: src/components/VaultSettings.tsx
 #: src/pages/AccountSettingsOverlay.tsx
@@ -1204,6 +1205,10 @@ msgstr "Предлагаемое правило"
 msgid "Card view"
 msgstr ""
 
+#: src/components/PaymentsPanel.tsx
+msgid "Change"
+msgstr ""
+
 #: src/pages/ModelRoleSettings.tsx
 msgid "Change {name}"
 msgstr "Изменить {name}"
@@ -1219,6 +1224,10 @@ msgstr "Сменить модель"
 #: src/pages/AccountSettingsOverlay.tsx
 msgid "Change password"
 msgstr "Изменить пароль"
+
+#: src/components/PaymentsPanel.tsx
+msgid "Change where customers pay"
+msgstr ""
 
 #: src/pages/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -1602,6 +1611,10 @@ msgstr "Подключить {selectedProviderName}"
 
 #: src/pages/MessagingSettingsPanel.tsx
 msgid "Connect a chat app"
+msgstr ""
+
+#: src/pages/shell/bot-panel.tsx
+msgid "Connect a mail provider to email a customer who has not written first."
 msgstr ""
 
 #: src/pages/Onboarding.tsx
@@ -2432,6 +2445,14 @@ msgstr ""
 msgid "Customer support"
 msgstr "Поддержка клиентов"
 
+#: src/pages/shell/bot-panel.tsx
+msgid "customer@example.com"
+msgstr ""
+
+#: src/components/PaymentsPanel.tsx
+msgid "Customers pay"
+msgstr ""
+
 #: src/pages/SpaceSettingOverrides.tsx
 msgid "Customize"
 msgstr "Настроить"
@@ -2788,9 +2809,17 @@ msgstr "Регистрация с этим адресом электронной
 msgid "Email me a code"
 msgstr ""
 
+#: src/pages/shell/bot-panel.tsx
+msgid "Email outreach"
+msgstr ""
+
 #: src/lib/user-error.ts
 msgid "Email verification required"
 msgstr "Требуется подтверждение электронной почты"
+
+#: src/pages/shell/bot-panel.tsx
+msgid "Emails send from"
+msgstr ""
 
 #. placeholder {0}: humanizeTool(toolName)
 #: src/pages/shell/bot-panel.tsx
@@ -4004,6 +4033,10 @@ msgstr "Назовите эту задачу"
 msgid "Name your Bot"
 msgstr ""
 
+#: src/pages/Home.tsx
+msgid "need you"
+msgstr ""
+
 #: src/lib/roster-status.ts
 msgid "Needs an answer"
 msgstr ""
@@ -4378,6 +4411,10 @@ msgstr ""
 #: src/pages/shell/chat-header.tsx
 msgid "Open call"
 msgstr "Открыть звонок"
+
+#: src/pages/Home.tsx
+msgid "Open chat"
+msgstr ""
 
 #. placeholder {0}: call.botName
 #: src/components/call/CallCard.tsx
@@ -5391,6 +5428,10 @@ msgstr "Отправить запись"
 msgid "Send reset link"
 msgstr "Отправить ссылку для сброса"
 
+#: src/pages/shell/bot-panel.tsx
+msgid "Send the first email"
+msgstr ""
+
 #: src/pages/AccountSettingsOverlay.tsx
 msgid "Send with Enter"
 msgstr "Отправлять по Enter"
@@ -5725,6 +5766,7 @@ msgid "Steps"
 msgstr "Шаги"
 
 #: src/pages/RoutineEditor.tsx
+#: src/pages/shell/bot-panel.tsx
 #: src/pages/shell/composer.tsx
 #: src/pages/shell/computer-overlay.tsx
 #: src/pages/shell/message-view.tsx
@@ -5742,6 +5784,10 @@ msgstr "Остановить озвучивание"
 #: src/components/teach/TeachRecordingChrome.tsx
 msgid "Stop teaching"
 msgstr "Остановить обучение"
+
+#: src/pages/shell/bot-panel.tsx
+msgid "Stopped"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/lib/browser-notifications.ts
@@ -6572,6 +6618,10 @@ msgstr ""
 msgid "What result will you demonstrate?"
 msgstr "Какой результат вы продемонстрируете?"
 
+#: src/pages/shell/bot-panel.tsx
+msgid "What should the first email say?"
+msgstr ""
+
 #: src/pages/RoutineEditor.tsx
 msgid "What should this routine do each time it runs?"
 msgstr "Что должна делать эта задача при каждом запуске?"
@@ -6622,6 +6672,10 @@ msgstr ""
 
 #: src/components/SignupSurvey.tsx
 msgid "Work"
+msgstr ""
+
+#: src/pages/Home.tsx
+msgid "working"
 msgstr ""
 
 #: src/pages/model-settings/cli-model-fields.tsx
@@ -6684,6 +6738,10 @@ msgstr "Вы отклонили"
 msgid "You have control"
 msgstr "Вы управляете"
 
+#: src/pages/shell/bot-panel.tsx
+msgid "You name each address; the bot writes and sends the first email and keeps the conversation when they reply. Every email offers a one-click way to stop."
+msgstr ""
+
 #: src/components/PaymentsPanel.tsx
 msgid "you@bank"
 msgstr ""
@@ -6729,8 +6787,8 @@ msgid "Your subscription or API key"
 msgstr ""
 
 #: src/pages/Welcome.tsx
-msgid "Your team of always-on agents<0/>that you can give real work to."
-msgstr "Ваша команда постоянно работающих агентов<0/>, которым вы можете дать настоящую работу."
+msgid "Your team of always-on agents that you can give real work to."
+msgstr ""
 
 #: src/lib/user-error.ts
 msgid "Your voice provider is out of credit."

@@ -141,8 +141,16 @@ const structuredData = homeStructuredData({
       </script>
 
       <section class="hero">
-        <h1>{copy.hero.heading}</h1>
-        <p class="lead">
+        <h1 class="reveal">
+          {
+            copy.hero.heading.split(/\s+/).filter(Boolean).map((word, index) => (
+              <>
+                <span class="word" style={`--d:${index * 52}ms`}>{word}</span>{" "}
+              </>
+            ))
+          }
+        </h1>
+        <p class="lead reveal" style="--d: 240ms">
           {copy.hero.lead}
         </p>
         <GetStartedActions
@@ -174,7 +182,7 @@ const structuredData = homeStructuredData({
       </section>
 
       <section id="roster" class="section">
-        <div class="section-intro">
+        <div class="section-intro reveal">
           <div class="eyebrow">{copy.roster.eyebrow}</div>
           <h2 class="section-heading">{copy.roster.heading}</h2>
           <p class="section-copy">
@@ -184,7 +192,7 @@ const structuredData = homeStructuredData({
         <div class="card-grid-4">
           {
             copy.roster.bots.map((bot) => (
-              <article class="roster-card">
+              <article class="roster-card card-spot">
                 <RosterBotAvatar color={bot.color} name={bot.name} />
                 <h3>{bot.name}</h3>
                 <p>{bot.desc}</p>
@@ -606,4 +614,38 @@ const structuredData = homeStructuredData({
     }
     sync();
   }
+</script>
+
+<script>
+  // Reveal on first sight, and a pointer light on the roster cards. Both are decorative, so a
+  // browser that cannot run this, or a visitor who asked for less motion, simply sees the page.
+  (() => {
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const items = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      for (const item of items) item.classList.add("in");
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+          }
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+      );
+      for (const item of items) observer.observe(item);
+    }
+    if (reduced) return;
+    for (const card of document.querySelectorAll<HTMLElement>(".card-spot")) {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--x", `${event.clientX - rect.left}px`);
+        card.style.setProperty("--y", `${event.clientY - rect.top}px`);
+        card.classList.add("on");
+      });
+      card.addEventListener("pointerleave", () => card.classList.remove("on"));
+    }
+  })();
 </script>
