@@ -100,6 +100,11 @@ describe("loadEnv", () => {
     expect(env.wakeupDriver).toBe("memory");
   });
 
+  it("passes the Hermes runtime choice through to the factory", () => {
+    expect(loadEnv({ ...base, AGENT_RUNTIME: "hermes" }).agentRuntime).toBe("hermes");
+    expect(loadEnv(base).agentRuntime).toBe("pi");
+  });
+
   it("loads an optional integrations catalog mirror", () => {
     expect(loadEnv(base).integrationsCatalogUrl).toBeUndefined();
     expect(

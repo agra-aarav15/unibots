@@ -1,0 +1,47 @@
+# Optional: run Hermes Agent as the bot brain instead of Pi.
+#
+# Layer it after a stack that has the `app` network, which the published images file does:
+#   docker compose --env-file .env -f docker-compose.images.yml \
+#     -f docker-compose.hermes.yml up -d
+#
+# Set HERMES_API_URL to the gateway's OpenAI-compatible base URL when it is not the default
+# below, add HERMES_API_KEY when the gateway requires one, and set HERMES_MODEL to the model
+# the gateway should run. The image tag and the command that starts the gateway belong to the
+# Hermes Agent release; this file runs the image's own entrypoint, so check its documentation
+# and add a `command:` here if that release needs one.
+services:
+  hermes:
+    image: ${HERMES_IMAGE:-nousresearch/hermes-agent:stable}
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 2g
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+    volumes:
+      - hermesdata:/home/hermes/.hermes
+    networks:
+      - app
+
+  api:
+    environment:
+      AGENT_RUNTIME: hermes
+      HERMES_API_URL: ${HERMES_API_URL:-http://hermes:8642/v1}
+    depends_on:
+      hermes:
+        condition: service_started
+
+  worker:
+    environment:
+      AGENT_RUNTIME: hermes
+      HERMES_API_URL: ${HERMES_API_URL:-http://hermes:8642/v1}
+    depends_on:
+      hermes:
+        condition: service_started
+
+volumes:
+  hermesdata:

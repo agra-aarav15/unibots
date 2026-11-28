@@ -243,6 +243,99 @@ export function prepareRequestSecretArguments(raw: Record<string, unknown>) {
   };
 }
 
+/**
+ * The validated, defaulted arguments a tool handler receives. Both runtimes call this before
+ * `executeTool`, so a model's loose JSON behaves identically under Pi and Hermes Agent.
+ */
+export function prepareAgentToolArguments(
+  tool: ConnectorTool,
+  args: unknown,
+): Record<string, unknown> {
+  const raw = args && typeof args === "object" ? (args as Record<string, unknown>) : {};
+  if (tool.name === "remember") {
+    return {
+      content: String(raw.content ?? ""),
+      path: String(raw.path ?? "MEMORY.md"),
+    };
+  }
+  if (tool.name === "request_takeover") {
+    return { reason: String(raw.reason ?? "I need you on the screen.") };
+  }
+  if (tool.name === "ask_user") {
+    const options = Array.isArray(raw.options) ? raw.options.map(String) : raw.options;
+    return {
+      question: String(raw.question ?? "What should I use?"),
+      // Keep a missing/invalid options value as-is so schema minItems can reject it;
+      // coercing to [] would look like a valid empty list upstream.
+      options,
+    };
+  }
+  if (tool.name === "request_secret") {
+    return prepareRequestSecretArguments(raw);
+  }
+  if (tool.name === "write_file") {
+    return {
+      path: String(raw.path ?? "notes/result.txt"),
+      content: textContentArg(raw.content, ""),
+    };
+  }
+  if (tool.name === "computer_act") {
+    return {
+      actions: Array.isArray(raw.actions) ? raw.actions : [],
+      observe: raw.observe === undefined ? true : Boolean(raw.observe),
+      settle_ms: Number(raw.settle_ms ?? 350),
+    };
+  }
+  if (tool.name === "list_files") return { path: String(raw.path ?? "") };
+  if (tool.name === "read_file" || tool.name === "open_path") {
+    return { path: String(raw.path ?? "") };
+  }
+  if (tool.name === "launch_app") {
+    return {
+      application: String(raw.application ?? ""),
+      uri: raw.uri ? String(raw.uri) : "",
+    };
+  }
+  if (tool.name === "shell" || tool.name === "user_computer_shell") {
+    return {
+      command: String(raw.command ?? ""),
+      // The executor chooses the default: the bot's folder, or the user's home.
+      ...(raw.cwd ? { cwd: String(raw.cwd) } : {}),
+    };
+  }
+  if (tool.name === "run_subagent") {
+    return {
+      name: String(raw.name ?? "helper"),
+      task: String(raw.task ?? ""),
+      instructions: raw.instructions ? String(raw.instructions) : "",
+      model_provider: raw.model_provider ? String(raw.model_provider) : "",
+      model_id: raw.model_id ? String(raw.model_id) : "",
+    };
+  }
+  if (tool.name === "spawn_bot") {
+    return {
+      name: String(raw.name ?? ""),
+      description: raw.description ? String(raw.description) : "",
+      instructions: raw.instructions ? String(raw.instructions) : "",
+      prompt: raw.prompt ? String(raw.prompt) : "",
+      computer_mode: raw.computer_mode ? String(raw.computer_mode) : "",
+    };
+  }
+  if (tool.name === "update_bot" || FLEET_TOOL_NAMES.some((name) => name === tool.name)) {
+    return prepareFleetArguments(tool.name, raw);
+  }
+  if (tool.name === "create_space") {
+    return { name: String(raw.name ?? "") };
+  }
+  if (tool.name === "archive_bot" || tool.name === "delete_bot") {
+    return {
+      confirm_name: String(raw.confirm_name ?? raw.confirmName ?? ""),
+      bot_id: raw.bot_id ? String(raw.bot_id) : raw.botId ? String(raw.botId) : "",
+    };
+  }
+  return raw;
+}
+
 function toAgentTool(tool: ConnectorTool, host: ToolHost, exposedName: string): AgentTool {
   return {
     name: exposedName,
@@ -256,91 +349,7 @@ function toAgentTool(tool: ConnectorTool, host: ToolHost, exposedName: string): 
       ? { executionMode: "sequential" as const }
       : {}),
     parameters: parametersFor(tool),
-    prepareArguments: (args: unknown) => {
-      const raw = args && typeof args === "object" ? (args as Record<string, unknown>) : {};
-      if (tool.name === "remember") {
-        return {
-          content: String(raw.content ?? ""),
-          path: String(raw.path ?? "MEMORY.md"),
-        };
-      }
-      if (tool.name === "request_takeover") {
-        return { reason: String(raw.reason ?? "I need you on the screen.") };
-      }
-      if (tool.name === "ask_user") {
-        const options = Array.isArray(raw.options) ? raw.options.map(String) : raw.options;
-        return {
-          question: String(raw.question ?? "What should I use?"),
-          // Keep a missing/invalid options value as-is so schema minItems can reject it;
-          // coercing to [] would look like a valid empty list upstream.
-          options,
-        };
-      }
-      if (tool.name === "request_secret") {
-        return prepareRequestSecretArguments(raw);
-      }
-      if (tool.name === "write_file") {
-        return {
-          path: String(raw.path ?? "notes/result.txt"),
-          content: textContentArg(raw.content, ""),
-        };
-      }
-      if (tool.name === "computer_act") {
-        return {
-          actions: Array.isArray(raw.actions) ? raw.actions : [],
-          observe: raw.observe === undefined ? true : Boolean(raw.observe),
-          settle_ms: Number(raw.settle_ms ?? 350),
-        };
-      }
-      if (tool.name === "list_files") return { path: String(raw.path ?? "") };
-      if (tool.name === "read_file" || tool.name === "open_path") {
-        return { path: String(raw.path ?? "") };
-      }
-      if (tool.name === "launch_app") {
-        return {
-          application: String(raw.application ?? ""),
-          uri: raw.uri ? String(raw.uri) : "",
-        };
-      }
-      if (tool.name === "shell" || tool.name === "user_computer_shell") {
-        return {
-          command: String(raw.command ?? ""),
-          // The executor chooses the default: the bot's folder, or the user's home.
-          ...(raw.cwd ? { cwd: String(raw.cwd) } : {}),
-        };
-      }
-      if (tool.name === "run_subagent") {
-        return {
-          name: String(raw.name ?? "helper"),
-          task: String(raw.task ?? ""),
-          instructions: raw.instructions ? String(raw.instructions) : "",
-          model_provider: raw.model_provider ? String(raw.model_provider) : "",
-          model_id: raw.model_id ? String(raw.model_id) : "",
-        };
-      }
-      if (tool.name === "spawn_bot") {
-        return {
-          name: String(raw.name ?? ""),
-          description: raw.description ? String(raw.description) : "",
-          instructions: raw.instructions ? String(raw.instructions) : "",
-          prompt: raw.prompt ? String(raw.prompt) : "",
-          computer_mode: raw.computer_mode ? String(raw.computer_mode) : "",
-        };
-      }
-      if (tool.name === "update_bot" || FLEET_TOOL_NAMES.some((name) => name === tool.name)) {
-        return prepareFleetArguments(tool.name, raw);
-      }
-      if (tool.name === "create_space") {
-        return { name: String(raw.name ?? "") };
-      }
-      if (tool.name === "archive_bot" || tool.name === "delete_bot") {
-        return {
-          confirm_name: String(raw.confirm_name ?? raw.confirmName ?? ""),
-          bot_id: raw.bot_id ? String(raw.bot_id) : raw.botId ? String(raw.botId) : "",
-        };
-      }
-      return raw as never;
-    },
+    prepareArguments: (args: unknown) => prepareAgentToolArguments(tool, args),
     execute: async (toolCallId, params): Promise<AgentToolResult<unknown>> =>
       withPiTelemetrySpan(
         "pi.agent.tool",

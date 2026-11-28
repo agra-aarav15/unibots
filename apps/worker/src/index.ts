@@ -14,6 +14,7 @@ import {
   CodexCatalogCache,
   contentKeyProviderFromEnv,
   createAgentHomeStore,
+  createAgentRuntime,
   createArtifactStore,
   createBackgroundJobHandlers,
   createCloudAgentConnection,
@@ -49,7 +50,6 @@ import {
   mcpStdioOptionsFromEnv,
   messagingEnvFromProcess,
   messagingPlatformsFromEnv,
-  PiAgentRuntime,
   PipedreamConnector,
   PostgresRealtimeFanout,
   PrismaPushTokenStore,
@@ -63,7 +63,6 @@ import {
   resolveDeploymentModel,
   resolvePiSessionRoot,
   resolveSandboxProvider,
-  ScriptedAgentRuntime,
   SpaceMemoryProviderResolver,
   sandboxProviderOptionsFromEnv,
   shutdownPiTelemetry,
@@ -139,10 +138,10 @@ async function main() {
   const ticketBoardEnabled = process.env.TICKET_BOARD_ENABLED === "true";
   const boardEvents = createBoardEvents(realtime);
   const dataDir = process.env.DATA_DIR ?? "./data";
-  const runtime =
-    process.env.AGENT_RUNTIME === "scripted"
-      ? new ScriptedAgentRuntime()
-      : new PiAgentRuntime({ sessionRoot: resolvePiSessionRoot(dataDir) });
+  const runtime = createAgentRuntime({
+    kind: process.env.AGENT_RUNTIME ?? "pi",
+    piSessionRoot: resolvePiSessionRoot(dataDir),
+  });
   // Same resolver the API uses, so both processes agree on provider, model and key.
   const { key: deploymentModelKey, configured: deploymentModelConfigured } =
     resolveDeploymentModel();
@@ -253,9 +252,7 @@ async function main() {
   // Curation is on by default; MEMORY_CURATION=off stops new writes and keeps old memory readable.
   const memoryCuration = {
     enabled: process.env.MEMORY_CURATION !== "off",
-    ...(process.env.MEMORY_CURATION_MODEL
-      ? { model: process.env.MEMORY_CURATION_MODEL }
-      : {}),
+    ...(process.env.MEMORY_CURATION_MODEL ? { model: process.env.MEMORY_CURATION_MODEL } : {}),
   };
   const executor = createRunExecutor({
     maxUploadSizeBytes: uploadSizeFromEnv(process.env),
