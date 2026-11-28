@@ -68,6 +68,11 @@ const homeUrls = Object.fromEntries(
 <html lang={htmlLang} dir={RTL_LOCALES.has(locale) ? "rtl" : undefined}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // Entrance styles hide their content until they animate in. Without this class (scripting
+      // off), the page stays fully readable instead of waiting for an animation that never runs.
+      document.documentElement.classList.add("has-js");
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />

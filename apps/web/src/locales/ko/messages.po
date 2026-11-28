@@ -1152,6 +1152,7 @@ msgstr "이미지를 읽을 수 없음"
 #: src/components/integrations/plugin-marketplace.tsx
 #: src/components/markdown-link-prompt.tsx
 #: src/components/PasskeySettings.tsx
+#: src/components/PaymentsPanel.tsx
 #: src/components/teach/TeachComputerOverlay.tsx
 #: src/components/VaultSettings.tsx
 #: src/pages/AccountSettingsOverlay.tsx
@@ -1204,6 +1205,10 @@ msgstr "변경할 규칙"
 msgid "Card view"
 msgstr ""
 
+#: src/components/PaymentsPanel.tsx
+msgid "Change"
+msgstr ""
+
 #: src/pages/ModelRoleSettings.tsx
 msgid "Change {name}"
 msgstr "{name} 변경"
@@ -1219,6 +1224,10 @@ msgstr "모델 변경"
 #: src/pages/AccountSettingsOverlay.tsx
 msgid "Change password"
 msgstr "비밀번호 변경"
+
+#: src/components/PaymentsPanel.tsx
+msgid "Change where customers pay"
+msgstr ""
 
 #: src/pages/AccountSettingsOverlay.tsx
 msgid "Changing…"
@@ -1603,6 +1612,10 @@ msgstr "{selectedProviderName} 연결"
 #: src/pages/MessagingSettingsPanel.tsx
 msgid "Connect a chat app"
 msgstr "채팅 앱 연결"
+
+#: src/pages/shell/bot-panel.tsx
+msgid "Connect a mail provider to email a customer who has not written first."
+msgstr ""
 
 #: src/pages/Onboarding.tsx
 #: src/pages/shell/composer-error.tsx
@@ -2432,6 +2445,14 @@ msgstr ""
 msgid "Customer support"
 msgstr "고객 지원"
 
+#: src/pages/shell/bot-panel.tsx
+msgid "customer@example.com"
+msgstr ""
+
+#: src/components/PaymentsPanel.tsx
+msgid "Customers pay"
+msgstr ""
+
 #: src/pages/SpaceSettingOverrides.tsx
 msgid "Customize"
 msgstr "맞춤설정"
@@ -2788,9 +2809,17 @@ msgstr "이 이메일은 가입이 허용되지 않습니다"
 msgid "Email me a code"
 msgstr ""
 
+#: src/pages/shell/bot-panel.tsx
+msgid "Email outreach"
+msgstr ""
+
 #: src/lib/user-error.ts
 msgid "Email verification required"
 msgstr "이메일 인증이 필요합니다"
+
+#: src/pages/shell/bot-panel.tsx
+msgid "Emails send from"
+msgstr ""
 
 #. placeholder {0}: humanizeTool(toolName)
 #: src/pages/shell/bot-panel.tsx
@@ -4004,6 +4033,10 @@ msgstr "이 루틴의 이름을 정하세요"
 msgid "Name your Bot"
 msgstr ""
 
+#: src/pages/Home.tsx
+msgid "need you"
+msgstr ""
+
 #: src/lib/roster-status.ts
 msgid "Needs an answer"
 msgstr ""
@@ -4377,6 +4410,10 @@ msgstr ""
 
 #: src/pages/shell/chat-header.tsx
 msgid "Open call"
+msgstr ""
+
+#: src/pages/Home.tsx
+msgid "Open chat"
 msgstr ""
 
 #. placeholder {0}: call.botName
@@ -5391,6 +5428,10 @@ msgstr ""
 msgid "Send reset link"
 msgstr "재설정 링크 보내기"
 
+#: src/pages/shell/bot-panel.tsx
+msgid "Send the first email"
+msgstr ""
+
 #: src/pages/AccountSettingsOverlay.tsx
 msgid "Send with Enter"
 msgstr "Enter 키로 전송"
@@ -5725,6 +5766,7 @@ msgid "Steps"
 msgstr "실행 단계"
 
 #: src/pages/RoutineEditor.tsx
+#: src/pages/shell/bot-panel.tsx
 #: src/pages/shell/composer.tsx
 #: src/pages/shell/computer-overlay.tsx
 #: src/pages/shell/message-view.tsx
@@ -5742,6 +5784,10 @@ msgstr "읽기 중지"
 #: src/components/teach/TeachRecordingChrome.tsx
 msgid "Stop teaching"
 msgstr "가르치기 종료"
+
+#: src/pages/shell/bot-panel.tsx
+msgid "Stopped"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/lib/browser-notifications.ts
@@ -6572,6 +6618,10 @@ msgstr ""
 msgid "What result will you demonstrate?"
 msgstr "어떤 작업을 직접 보여줄까요?"
 
+#: src/pages/shell/bot-panel.tsx
+msgid "What should the first email say?"
+msgstr ""
+
 #: src/pages/RoutineEditor.tsx
 msgid "What should this routine do each time it runs?"
 msgstr "이 루틴이 실행될 때마다 무엇을 해야 하나요?"
@@ -6622,6 +6672,10 @@ msgstr ""
 
 #: src/components/SignupSurvey.tsx
 msgid "Work"
+msgstr ""
+
+#: src/pages/Home.tsx
+msgid "working"
 msgstr ""
 
 #: src/pages/model-settings/cli-model-fields.tsx
@@ -6684,6 +6738,10 @@ msgstr ""
 msgid "You have control"
 msgstr "직접 조작 중"
 
+#: src/pages/shell/bot-panel.tsx
+msgid "You name each address; the bot writes and sends the first email and keeps the conversation when they reply. Every email offers a one-click way to stop."
+msgstr ""
+
 #: src/components/PaymentsPanel.tsx
 msgid "you@bank"
 msgstr ""
@@ -6729,8 +6787,8 @@ msgid "Your subscription or API key"
 msgstr ""
 
 #: src/pages/Welcome.tsx
-msgid "Your team of always-on agents<0/>that you can give real work to."
-msgstr "언제든 실제 작업을 맡길 수 있는<0/>나만의 Agent 팀"
+msgid "Your team of always-on agents that you can give real work to."
+msgstr ""
 
 #: src/lib/user-error.ts
 msgid "Your voice provider is out of credit."
