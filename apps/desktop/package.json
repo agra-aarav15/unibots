@@ -61,6 +61,10 @@
         "to": "stack/docker-compose.lan.yml"
       },
       {
+        "from": "../../infra/compose/docker-compose.hermes.yml",
+        "to": "stack/docker-compose.hermes.yml"
+      },
+      {
         "from": "../../infra/compose/.env.images.example",
         "to": "stack/.env.images.example"
       }

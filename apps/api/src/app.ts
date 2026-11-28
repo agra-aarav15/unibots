@@ -38,8 +38,7 @@ import {
   ComposioConnector,
   contentKeyProviderFromEnv,
   createAgentHomeStore,
-  PiAgentRuntime,
-  ScriptedAgentRuntime,
+  createAgentRuntime,
   createArtifactStore,
   createBackgroundJobHandlers,
   createCloudAgentConnection,
@@ -533,11 +532,10 @@ async function buildApp(overrides: CreateAppOverrides): Promise<AppHandles> {
   integrationSettings.warmDirectories();
   const runtime =
     runtimeOverride ??
-    (env.agentRuntime === "scripted"
-      ? new ScriptedAgentRuntime()
-      : new PiAgentRuntime({
-          sessionRoot: env.piSessionRecording ? piSessionsRoot(env.dataDir) : undefined,
-        }));
+    createAgentRuntime({
+      kind: env.agentRuntime,
+      piSessionRoot: env.piSessionRecording ? piSessionsRoot(env.dataDir) : undefined,
+    });
   const pushTokens = new PrismaPushTokenStore(prisma, env.encryptionKey);
   const notifications =
     notificationsOverride ??

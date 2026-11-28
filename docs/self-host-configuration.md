@@ -39,7 +39,11 @@ All of these are optional:
 SIGNUPS_ENABLED=true
 SIGNUP_ALLOWLIST=you@example.com,@company.com
 SANDBOX_PROVIDER=docker   # or none, e2b, novita, daytona, createos, boat. Keep fake only for pnpm test.
-AGENT_RUNTIME=pi          # Keep scripted only for pnpm test.
+AGENT_RUNTIME=pi          # pi (default) or hermes; keep scripted only for pnpm test.
+HERMES_API_URL=           # when AGENT_RUNTIME=hermes: the gateway's OpenAI-compatible base URL
+HERMES_API_KEY=           # when the gateway requires a bearer token
+HERMES_MODEL=             # the model name the gateway should run
+HERMES_TIMEOUT_MS=        # one model request's limit; default 15 minutes
 MEMORY_CURATION=on        # off stops new automatic MEMORY.md / USER.md writes; existing memory stays readable.
 MEMORY_CURATION_MODEL=    # optional model for curation: a model id, or provider:id.
 WAKEUP_DRIVER=graphile
@@ -60,6 +64,33 @@ BOAT_API_KEY=             # when SANDBOX_PROVIDER=boat
 
 `COMPUTER_TAKEOVER_TTL_MS` (default `900000`, 15 minutes) is how long a person's takeover of a bot's
 screen lasts before control expires.
+
+### Hermes Agent as the runtime
+
+`AGENT_RUNTIME=hermes` gives the agent loop to a Hermes Agent gateway instead of Pi. UniBot still
+owns the tools, approvals, tickets, payments, the computer and row-level security: every tool call
+the gateway asks for runs through the same executor path Pi uses, and a paused approval resumes
+with the same saved turn.
+
+Set `HERMES_API_URL` to the gateway's OpenAI-compatible base URL (for example
+`http://127.0.0.1:8642/v1`), `HERMES_API_KEY` when it requires a bearer token, and `HERMES_MODEL`
+to the model name it should run. `HERMES_TIMEOUT_MS` bounds one model request (default 15 minutes).
+
+The optional `docker-compose.hermes.yml` overlay runs `nousresearch/hermes-agent:stable` on the
+stack's `app` network and points the API and worker at `http://hermes:8642/v1`:
+
+```bash
+docker compose --env-file .env -f docker-compose.images.yml \
+  -f docker-compose.hermes.yml up -d
+```
+
+Check the Hermes Agent release for its image tag, port and gateway command, and add a `command:`
+to the overlay if that release needs one. A bot still needs a model connection selected in
+UniBot: the send gate uses it to allow a run, and its model id (or `HERMES_MODEL`) is the name
+sent to the gateway. Single-shot calls that name their own connection — memory curation, the
+safety reviewer, speech summaries and the group-chat judge — keep using that connection rather
+than the gateway. Pi-only context compaction is off under Hermes, so a very long conversation
+relies on the gateway's own truncation.
 
 `MODEL_STREAM_MAX_RETRIES` (0 to 5, default `1`) retries a model stream that fails partway; more
 retries let long turns survive brief provider failures.
