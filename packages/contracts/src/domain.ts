@@ -1246,6 +1246,25 @@ export const CustomerChatLinkSchema = z.object({
 });
 export type CustomerChatLink = z.infer<typeof CustomerChatLinkSchema>;
 
+/** One person a bot emailed first, as the app lists them beside the outreach control. */
+export const EmailOutreachContactSchema = z.object({
+  address: z.string(),
+  startedAt: z.string(),
+  optedOutAt: z.string().nullable(),
+});
+export type EmailOutreachContact = z.infer<typeof EmailOutreachContactSchema>;
+
+/**
+ * Where email outreach stands for a bot. `available` is false until the deployment has a sending
+ * provider configured; `sendingAddress` is the owner's own from-address, never a secret.
+ */
+export const EmailOutreachStatusSchema = z.object({
+  available: z.boolean(),
+  sendingAddress: z.string().nullable(),
+  contacts: z.array(EmailOutreachContactSchema),
+});
+export type EmailOutreachStatus = z.infer<typeof EmailOutreachStatusSchema>;
+
 export const ComputerReleaseReasonSchema = z.enum(["done", "skipped"]);
 export type ComputerReleaseReason = z.infer<typeof ComputerReleaseReasonSchema>;
 

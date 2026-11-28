@@ -10,8 +10,9 @@ import type {
   PaymentWalletProvider,
   SandboxProvider,
   SecretStore,
+  TransactionalEmailProvider,
 } from "@unibot/adapter-kit";
-import { messagingDeliverJob } from "@unibot/adapter-kit";
+import { emailDeliverJob, messagingDeliverJob } from "@unibot/adapter-kit";
 import type { PrismaClient, ThreadEvents } from "@unibot/db";
 import { runAsSystem, runAsTenant } from "@unibot/db";
 import { getLogger } from "@unibot/logging";
@@ -21,6 +22,7 @@ import { pollCloudAgent } from "./cloud-agent-poll.js";
 import { expireComputerControl } from "./computer-control.js";
 import { scheduleComputerSleep, sleepComputerIfIdle } from "./computer-idle.js";
 import { performComputerUpdate } from "./computer-update.js";
+import { drainEmailOutbound, mirrorEmailOutbound } from "./email-delivery.js";
 import type { createRunExecutor } from "./executor.js";
 import type { ExpoPushProvider } from "./expo-push.js";
 import { compactHistory } from "./history-compaction.js";
@@ -72,6 +74,8 @@ export function createBackgroundJobHandlers(deps: {
   deploymentModelKey?: string;
   deploymentModelConfigured?: boolean;
   messaging?: MessagingSurface;
+  /** Present only when the deployment can send email; wires the email-outreach outbox. */
+  emailDelivery?: { email: TransactionalEmailProvider; from: string; origin: string; secret: string };
   cloudAgent?: CloudAgentConnection | null;
   paymentWallet?: PaymentWalletProvider | null;
   notifications?: ExpoPushProvider;
@@ -84,6 +88,9 @@ export function createBackgroundJobHandlers(deps: {
         jobs: deps.jobs,
         artifacts: deps.artifacts,
       }
+    : undefined;
+  const emailDeps = deps.emailDelivery
+    ? { prisma: deps.prisma, jobs: deps.jobs, ...deps.emailDelivery }
     : undefined;
   // The outbox holds every Space's pending sends, so draining it is cross-tenant.
   const drainMessaging = async () => {
@@ -101,6 +108,11 @@ export function createBackgroundJobHandlers(deps: {
         },
       ),
     );
+  };
+  // A person's reply wakes a run in their Space, but the outbox spans Spaces, so this drains as system.
+  const drainEmail = async () => {
+    if (!emailDeps) return;
+    await runAsSystem("drain the email outbox across Spaces", () => drainEmailOutbound(emailDeps));
   };
   const run = ({ runId }: { runId: string }) =>
     deps.prisma.run.findUnique({ where: { id: runId }, select: OWNER });
@@ -138,7 +150,25 @@ export function createBackgroundJobHandlers(deps: {
           await drainMessaging();
         });
       }
+      // Same for outreach email: a run's bot messages become a threaded reply to the person.
+      if (emailDeps) {
+        try {
+          await mirrorEmailOutbound(emailDeps, payload.runId);
+        } catch (error) {
+          getLogger().error("email.outbound mirror failed", error, { "run.id": payload.runId });
+        }
+        await deps.jobs.enqueue(emailDeliverJob()).catch(async (error) => {
+          getLogger().error("email.deliver enqueue error", error);
+          await drainEmail();
+        });
+      }
     }),
+    "email.deliver": async ({ runId }) => {
+      if (runId && emailDeps) {
+        await asOwner(run, () => mirrorEmailOutbound(emailDeps, runId))({ runId });
+      }
+      await drainEmail();
+    },
     "messaging.credential-cleanup": async ({ installationId, ref }) => {
       await runAsSystem("clean up a retired messaging credential", async () => {
         const installation = await deps.prisma.messagingInstallation.findUnique({

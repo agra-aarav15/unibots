@@ -41,6 +41,8 @@ import type {
   ConnectorEvent,
   ConnectorTool,
   ControlLeaseRef,
+  InboundEmailMessage,
+  InboundEmailPlatformDescriptor,
   MemoryCapabilities,
   MemoryCommitRequest,
   MemoryExportRequest,
@@ -556,6 +558,25 @@ export interface MessagingSurface {
    * replacement process can claim them. No-op when the surface never started.
    */
   shutdown?(): Promise<void>;
+}
+
+/**
+ * Deployment-wide inbound email: a mail forwarder posts each reply to a webhook
+ * and this surface verifies and normalizes it. Inbound only — replies go back
+ * out through the transactional email provider, so there is no send method here.
+ */
+export interface InboundEmailSurface {
+  describe(): AdapterDescriptor<{ providers: string[] }>;
+  /** Enabled forwarders. */
+  platforms(): InboundEmailPlatformDescriptor[];
+  /**
+   * Verify and process one forwarder webhook. Parsed messages reach the sink
+   * registered via onInbound before the returned response resolves. Returns null
+   * for a provider this surface does not host.
+   */
+  handleWebhook(provider: string, request: Request): Promise<Response | null>;
+  /** Register the single downstream consumer of inbound messages. */
+  onInbound(sink: (message: InboundEmailMessage) => Promise<void>): void;
 }
 
 /**

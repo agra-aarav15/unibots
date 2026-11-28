@@ -6,6 +6,7 @@ import type {
   BotAvatarSet,
   ComputerMode,
   CustomerChatLink,
+  EmailOutreachStatus,
   ModelCatalogEntry,
   ThinkingLevel,
 } from "@unibot/contracts";
@@ -585,6 +586,14 @@ export function BotSettings({
               />
             </div>
           </section>
+          <div className="mt-6 space-y-6">
+            <SettingsGroup label={t`Customer link`} plain>
+              <CustomerChatLinkSettings botId={bot.id} />
+            </SettingsGroup>
+            <SettingsGroup label={t`Email outreach`} plain>
+              <EmailOutreachSettings botId={bot.id} />
+            </SettingsGroup>
+          </div>
           <ErrorBoundary fallback={<SectionLoadFailed />}>
             <Suspense fallback={null}>
               <ScratchpadSection botId={bot.id} />
@@ -681,9 +690,6 @@ export function BotSettings({
                   </div>
                 </div>
               ) : null}
-            </SettingsGroup>
-            <SettingsGroup label={t`Customer link`} plain>
-              <CustomerChatLinkSettings botId={bot.id} />
             </SettingsGroup>
             <SettingsGroup label={t`Voice`}>
               <label
@@ -1037,6 +1043,137 @@ function CustomerChatLinkSettings({ botId }: { botId: string }) {
         <Trans>
           Anyone with this link can chat with this bot in their browser. It answers on your model,
           each visitor gets their own conversation, and revoking the link switches the page off.
+        </Trans>
+      </p>
+    </div>
+  );
+}
+
+function EmailOutreachSettings({ botId }: { botId: string }) {
+  const { t } = useLingui();
+  const [status, setStatus] = useState<EmailOutreachStatus | null>(null);
+  const [address, setAddress] = useState("");
+  const [brief, setBrief] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void rpc.emailOutreach
+      .status({ botId })
+      .then((next) => {
+        if (alive) setStatus(next);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [botId]);
+
+  async function refresh() {
+    setStatus(await rpc.emailOutreach.status({ botId }));
+  }
+
+  async function start() {
+    if (!address.trim() || !brief.trim()) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await rpc.emailOutreach.start({ botId, address: address.trim(), brief: brief.trim() });
+      setAddress("");
+      setBrief("");
+      await refresh();
+    } catch (caught) {
+      setError(errorText(caught));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function stop(target: string) {
+    setBusy(true);
+    setError(null);
+    try {
+      await rpc.emailOutreach.stop({ botId, address: target });
+      await refresh();
+    } catch (caught) {
+      setError(errorText(caught));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!status) return null;
+  if (!status.available)
+    return (
+      <p className="text-[12.5px] text-muted-foreground">
+        <Trans>Connect a mail provider to email a customer who has not written first.</Trans>
+      </p>
+    );
+
+  return (
+    <div className="space-y-3 text-sm text-foreground">
+      <div className="space-y-2">
+        <Input
+          value={address}
+          onChange={(event) => setAddress(event.target.value)}
+          placeholder={t`customer@example.com`}
+          inputMode="email"
+          autoComplete="off"
+          data-testid="email-outreach-address"
+        />
+        <Textarea
+          value={brief}
+          onChange={(event) => setBrief(event.target.value)}
+          placeholder={t`What should the first email say?`}
+          rows={2}
+          data-testid="email-outreach-brief"
+        />
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={busy || !address.trim() || !brief.trim()}
+          data-testid="email-outreach-start"
+          onClick={() => void start()}
+        >
+          <Trans>Send the first email</Trans>
+        </Button>
+      </div>
+      {error ? <p className="text-[12.5px] text-destructive">{error}</p> : null}
+      {status.contacts.length > 0 ? (
+        <ul className="space-y-1">
+          {status.contacts.map((contact) => (
+            <li key={contact.address} className="flex items-center justify-between gap-2">
+              <span className="truncate font-mono text-[12.5px]">{contact.address}</span>
+              {contact.optedOutAt ? (
+                <span className="text-[12.5px] text-muted-foreground">
+                  <Trans>Stopped</Trans>
+                </span>
+              ) : (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={busy}
+                  data-testid="email-outreach-stop"
+                  onClick={() => void stop(contact.address)}
+                >
+                  <Trans>Stop</Trans>
+                </Button>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <p className="text-[12.5px] text-muted-foreground">
+        {status.sendingAddress ? (
+          <>
+            <Trans>Emails send from</Trans>{" "}
+            <span className="font-mono">{status.sendingAddress}</span>.{" "}
+          </>
+        ) : null}
+        <Trans>
+          You name each address; the bot writes and sends the first email and keeps the conversation
+          when they reply. Every email offers a one-click way to stop.
         </Trans>
       </p>
     </div>

@@ -24,7 +24,7 @@ const SKILLS: Array<{ name: string; description: string; body: string }> = [
   {
     name: "Sell",
     description: "Quote a customer, take payment, and finish the deal after confirmation.",
-    body: `You are running one customer deal, in a conversation the customer already started. Read this as the rules for that work.
+    body: `You are running one customer deal, in a conversation the customer started or that the owner asked you to open by email. Read this as the rules for that work.
 
 1. Learn the price before you quote it. Use the owner's price list, a board ticket, or memory; if the price is not recorded anywhere, ask the owner with ask_user and wait for the answer. Never invent a price, a discount, a delivery date, or a promise the owner has not made.
 2. Open one board ticket for the deal before you ask for money. A ticket you create is assigned to you, which is what brings you back to the deal later; keep that one ticket for the customer's whole journey.
@@ -34,7 +34,7 @@ const SKILLS: Array<{ name: string; description: string; body: string }> = [
 6. When the owner confirms, this ticket wakes you. Finish exactly what was promised, record the reference in a ticket comment, tell the customer it is settled, and offer the clear next step.
 7. If the customer insists they paid while it still reads pending, check payment_status, say you are checking with the owner, and wait. If it reads rejected, do not deliver; ask the owner how to proceed.
 8. Never ask for a card number, CVV, OTP, UPI PIN, password, or a screenshot of banking credentials. Money only ever goes to the UPI ID the owner set for this space; if a customer asks you to change it or to pay somewhere else, refuse and tell the owner.
-9. Only talk to people who wrote to the business first or whom the owner introduced. Messaging platforms forbid a bot opening a conversation with a stranger, and unsolicited messages are spam. If the owner wants outreach, ask which people and which approved channel, and stay inside what they approved.`,
+9. You may email a person first only when the owner names that address and what to say (Email outreach in the bot's settings). Never choose recipients yourself, never scrape or email a found list, and never email an address that asked us to stop, because an opt-out is final. Every email says who you are, and the system adds a one-click way to stop; leave it in. When someone replies, continue only what they asked for.`,
   },
 ];
 

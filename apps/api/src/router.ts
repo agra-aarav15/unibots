@@ -42,6 +42,7 @@ import { connectionsRoutes } from "./routes/connections.js";
 import { contentRoutes } from "./routes/content.js";
 import { createRouterContext } from "./routes/context.js";
 import { customerChatRoutes } from "./routes/customer-chat.js";
+import { emailOutreachRoutes } from "./routes/email-outreach.js";
 import { mcpRoutes } from "./routes/mcp.js";
 import { memoryRoutes } from "./routes/memory.js";
 import { messagingRoutes } from "./routes/messaging.js";
@@ -113,6 +114,8 @@ export interface RouterDeps {
   /** Present only when the deployment bills; self-hosted installs leave it unset. */
   billing?: BillingService;
   email?: TransactionalEmailProvider;
+  /** The from-address outreach email sends as; present only with a mail provider. */
+  emailOutreach?: { from: string };
   onEmailError?: (error: unknown) => void;
   speechSummary?: VoiceDeps["speechSummary"];
   env: {
@@ -169,6 +172,7 @@ export function createRouter(deps: RouterDeps) {
     ...paymentWalletRoutes(ctx),
     ...paymentRoutes(ctx),
     ...customerChatRoutes(ctx),
+    ...emailOutreachRoutes(ctx),
     ...pairingRoutes(ctx),
   });
 }

@@ -165,6 +165,39 @@ reaches it — the LAN, a tailnet, or a tunnel; nothing about it is hosted elsew
 - Text only: the page sends and shows text, not files or images.
 - `MESSAGING_OPEN_SIGNUP` is unrelated to it: that setting is for unknown senders on a chat platform.
 
+### Emailing someone first (outreach)
+
+A bot can write and send the first email to a person who has not written in, when the owner names the
+address and says what to send: **bot settings → Email outreach**. The conversation then appears with
+the bot's other external conversations, and the bot keeps the thread when the person replies.
+
+- The owner names each recipient. The bot never picks addresses, and an address that asked to stop is
+  never emailed again. Every email carries a one-click unsubscribe link (RFC 8058), and one address is
+  limited to 30 emails a day so a loop cannot flood a person.
+- Sending uses the deployment's email provider: `EMAIL_PROVIDER` (`resend` or `smtp`), `EMAIL_FROM`,
+  and `EMAIL_REPLY_TO`. Without a provider the control says so and sends nothing.
+- Replies return through a forwarder, because the deployment is not reachable from the internet. Point
+  a mail forwarder — a Cloudflare Email Worker, a Mailgun route, Resend inbound, or a small script — at
+  `POST /api/v1/email/webhook/<provider>`, signing each body with HMAC-SHA256 and sending the hex digest
+  in `X-Unibot-Signature`. Set `EMAIL_INBOUND_SECRET` to that shared secret and `EMAIL_INBOUND_PROVIDER`
+  to the path name (default `email`). The JSON body is:
+
+  ```json
+  {
+    "id": "provider-event-id",
+    "from": "Customer Name <customer@example.com>",
+    "to": "you@your-domain.example",
+    "subject": "Re: A note from your assistant",
+    "text": "the reply, plain text",
+    "messageId": "<inbound-message-id@mail.example>",
+    "inReplyTo": "<our-message-id@your-domain.example>",
+    "references": ["<our-message-id@your-domain.example>"]
+  }
+  ```
+
+- The opt-out link lands on `/api/v1/email/outreach/unsubscribe`, signed per contact. It uses `API_URL`
+  as its origin, so set `API_URL` to the address the forwarder and the person can actually reach.
+
 ### Slack
 
 For Slack workspace installations, set `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, and

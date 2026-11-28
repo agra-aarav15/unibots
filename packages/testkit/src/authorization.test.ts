@@ -253,6 +253,12 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["customerChat/status", { botId: "missing-bot" }],
       ["customerChat/rotate", { botId: "missing-bot" }],
       ["customerChat/revoke", { botId: "missing-bot" }],
+      ["emailOutreach/status", { botId: "missing-bot" }],
+      [
+        "emailOutreach/start",
+        { botId: "missing-bot", address: "someone@example.com", brief: "Say hello" },
+      ],
+      ["emailOutreach/stop", { botId: "missing-bot", address: "someone@example.com" }],
       ["computer/heartbeat", { botId: "missing-bot" }],
       ["computer/recover"],
       ["computer/reset"],

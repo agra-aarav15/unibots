@@ -24,6 +24,13 @@ vi.mock("../../lib/rpc", () => {
       rotate: vi.fn(),
       revoke: vi.fn(),
     },
+    emailOutreach: {
+      status: vi
+        .fn()
+        .mockResolvedValue({ available: false, sendingAddress: null, contacts: [] }),
+      start: vi.fn(),
+      stop: vi.fn(),
+    },
   };
   return {
     rpc,
@@ -799,5 +806,74 @@ describe("BotSettings customer link", () => {
     expect(rpc.customerChat.revoke).toHaveBeenCalledWith({ botId: "bot-1" });
     expect(container.querySelector('[data-testid="customer-chat-url"]')).toBeNull();
     expect(container.querySelector('[data-testid="customer-chat-create"]')).not.toBeNull();
+  });
+});
+
+describe("BotSettings email outreach", () => {
+  async function typeInto(element: HTMLInputElement | HTMLTextAreaElement | null, value: string) {
+    if (!element) throw new Error("Missing field");
+    const proto =
+      element instanceof HTMLTextAreaElement
+        ? HTMLTextAreaElement.prototype
+        : HTMLInputElement.prototype;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(proto, "value")?.set?.call(element, value);
+      element.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  }
+
+  it("sends the first email to the address the owner names, and can stop emailing one", async () => {
+    vi.mocked(rpc.emailOutreach.status).mockResolvedValue({
+      available: true,
+      sendingAddress: "sales@example.com",
+      contacts: [
+        {
+          address: "customer@example.com",
+          startedAt: "2026-11-17T00:00:00.000Z",
+          optedOutAt: null,
+        },
+      ],
+    });
+    vi.mocked(rpc.emailOutreach.start).mockResolvedValue({ address: "lead@example.com" });
+    vi.mocked(rpc.emailOutreach.stop).mockResolvedValue({ ok: true });
+    await render();
+
+    expect(container.textContent).toContain("sales@example.com");
+    await typeInto(
+      container.querySelector<HTMLInputElement>('[data-testid="email-outreach-address"]'),
+      "Lead@Example.com",
+    );
+    await typeInto(
+      container.querySelector<HTMLTextAreaElement>('[data-testid="email-outreach-brief"]'),
+      "Ask about the 499 plan.",
+    );
+    const start = container.querySelector<HTMLButtonElement>('[data-testid="email-outreach-start"]');
+    await act(async () => {
+      start?.click();
+    });
+    expect(rpc.emailOutreach.start).toHaveBeenCalledWith({
+      botId: "bot-1",
+      address: "Lead@Example.com",
+      brief: "Ask about the 499 plan.",
+    });
+
+    const stop = container.querySelector<HTMLButtonElement>('[data-testid="email-outreach-stop"]');
+    await act(async () => {
+      stop?.click();
+    });
+    expect(rpc.emailOutreach.stop).toHaveBeenCalledWith({
+      botId: "bot-1",
+      address: "customer@example.com",
+    });
+  });
+
+  it("says to connect a mail provider when none is configured", async () => {
+    vi.mocked(rpc.emailOutreach.status).mockResolvedValue({
+      available: false,
+      sendingAddress: null,
+      contacts: [],
+    });
+    await render();
+    expect(container.textContent).toContain("Connect a mail provider");
   });
 });
