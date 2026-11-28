@@ -3,6 +3,7 @@ import type { LinkFavicons } from "@unibot/chat-ui/web";
 import { LinkFaviconsContext, RemoteImagesContext } from "@unibot/chat-ui/web";
 import { analyticsScreen } from "@unibot/core";
 import { Button } from "@unibot/ui-web";
+import type { ReactNode } from "react";
 import {
   Suspense,
   useEffect,
@@ -18,7 +19,12 @@ import { MarkdownLinkPrompt } from "./components/markdown-link-prompt";
 import { PageLoading } from "./components/PageLoading";
 import { SubscriptionGate } from "./components/SubscriptionGate";
 import { authClient } from "./lib/auth";
-import { getTicketBoardEnabled, subscribeTicketBoardEnabled } from "./lib/bootstrap";
+import {
+  ensureTicketBoardCapability,
+  getTicketBoardEnabled,
+  subscribeTicketBoardEnabled,
+  ticketBoardCapabilityKnown,
+} from "./lib/bootstrap";
 import { syncCallIdentity } from "./lib/call-session";
 import { desktopBridge } from "./lib/desktop";
 import { localOwnerUser, useLocalOwner } from "./lib/local-owner";
@@ -107,20 +113,11 @@ const SLACK_INSTALL_CALLBACK_PATH = "/messaging/slack/callback";
 
 function SessionApp() {
   const [searchParams] = useSearchParams();
-  const next = searchParams.get("next") ?? "";
+  const rawNext = searchParams.get("next") ?? "";
+  // Only a same-site path is followed, so a crafted link cannot send a signed-in visitor elsewhere.
+  const requestedNext = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "";
   // A connector sign-in started on another device lands here signed out; finish it after sign-in.
-  const signInDestination =
-    next === "/integrations/setup" ||
-    next === "/admin/plugins" ||
-    next.startsWith(`${MCP_OAUTH_CALLBACK_PATH}?`) ||
-    next.startsWith(`${SLACK_INSTALL_CALLBACK_PATH}?`)
-      ? next
-      : "/app";
-  const ticketBoardEnabled = useSyncExternalStore(
-    subscribeTicketBoardEnabled,
-    getTicketBoardEnabled,
-    () => false,
-  );
+  const signInDestination = requestedNext || "/app";
   const session = authClient.useSession();
   // A local server names its owner in the public capabilities, so this machine opens straight
   // into the app: no sign-in screen, no account, no session round trip.
@@ -129,6 +126,10 @@ function SessionApp() {
   const screen = analyticsScreen(pathname);
   const analyticsUserId = session.data?.user.id ?? owner?.id;
   const lastScreen = useRef<string | undefined>(undefined);
+  // A page opened directly never mounts the shell, so the capability is read here.
+  useEffect(() => {
+    ensureTicketBoardCapability();
+  }, []);
   useEffect(() => {
     // A pending session is not a sign-out; startup already tagged the signed-in user.
     if (session.isPending) return;
@@ -255,7 +256,12 @@ function SessionApp() {
                       <Outlet />
                     </SubscriptionGate>
                   ) : (
-                    <Navigate to="/sign-in" replace />
+                    // Keep the page the visitor asked for, so a deep link opens after sign-in
+                    // instead of landing on the first chat.
+                    <Navigate
+                      to={`/sign-in?next=${encodeURIComponent(pathname + search)}`}
+                      replace
+                    />
                   )
                 }
               >
@@ -264,8 +270,9 @@ function SessionApp() {
                 <Route path="/app/g/:groupId" element={<ShellPage />} />
                 <Route path="/app/artifacts" element={<ArtifactsPage />} />
                 <Route path="/app/artifacts/:artifactId" element={<ArtifactsPage />} />
-                {ticketBoardEnabled ? <Route path="/app/board" element={<BoardPage />} /> : null}
-                {ticketBoardEnabled ? <Route path="/app/home" element={<HomePage />} /> : null}
+                {/* Registered even before the capability arrives, so a cold deep link is not read as a bot id. */}
+                <Route path="/app/board" element={<BoardGate><BoardPage /></BoardGate>} />
+                <Route path="/app/home" element={<BoardGate><HomePage /></BoardGate>} />
                 <Route path="/app/x/:linkId" element={<NavLinkPage />} />
                 <Route path="/app/:botId" element={<ShellPage />} />
               </Route>
@@ -278,6 +285,29 @@ function SessionApp() {
       </MarkdownLinkPrompt>
     </QueryUserProvider>
   );
+}
+
+/**
+ * The board and the company overview exist only when the deployment enables the ticket board. The
+ * capability arrives with the first bootstrap, so a cold deep link waits for it instead of falling
+ * through to `/app/:botId` and landing in a chat named "board".
+ */
+function BoardGate({ children }: { children: ReactNode }) {
+  const enabled = useSyncExternalStore(
+    subscribeTicketBoardEnabled,
+    getTicketBoardEnabled,
+    () => false,
+  );
+  const known = useSyncExternalStore(
+    subscribeTicketBoardEnabled,
+    ticketBoardCapabilityKnown,
+    () => true,
+  );
+  // Until the capability is known the route must not fall through to a bot called "board", so it
+  // waits; a deployment that answers "off" then sends the visitor to the chat.
+  if (enabled) return <>{children}</>;
+  if (!known) return <PageLoading />;
+  return <Navigate to="/app" replace />;
 }
 
 /**

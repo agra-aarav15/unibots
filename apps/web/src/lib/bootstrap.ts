@@ -6,20 +6,46 @@ import { identityLabels } from "./identity-display";
 import { markOnce } from "./performance";
 import { rpc, selectedSpaceId } from "./rpc";
 
-let ticketBoardEnabled = false;
+let ticketBoardEnabled: boolean | null = null;
+let capabilityRequest: Promise<void> | null = null;
 let maxUploadSizeBytes = ATTACHMENT_MAX_BYTES;
 export function getMaxUploadSizeBytes() {
   return maxUploadSizeBytes;
 }
 const capabilityListeners = new Set<() => void>();
+function notifyCapabilities() {
+  for (const listener of capabilityListeners) listener();
+}
 export function getTicketBoardEnabled() {
-  return ticketBoardEnabled;
+  return ticketBoardEnabled === true;
+}
+/** False until the first bootstrap or the prefetch below answers, so a deep link can wait for it. */
+export function ticketBoardCapabilityKnown() {
+  return ticketBoardEnabled !== null;
 }
 export function subscribeTicketBoardEnabled(listener: () => void) {
   capabilityListeners.add(listener);
   return () => {
     capabilityListeners.delete(listener);
   };
+}
+
+/**
+ * Reads the deployment's capabilities before the shell mounts. A page reached directly (`/app/board`)
+ * never renders the shell, so without this the route would wait on a bootstrap nobody requests.
+ */
+export function ensureTicketBoardCapability(): void {
+  if (ticketBoardEnabled !== null || capabilityRequest) return;
+  capabilityRequest = Promise.resolve()
+    .then(() => rpc.me())
+    .then((me) => {
+      ticketBoardEnabled = me.ticketBoardEnabled;
+      notifyCapabilities();
+    })
+    .catch(() => undefined)
+    .finally(() => {
+      capabilityRequest = null;
+    });
 }
 
 let primedBootstrap: {
@@ -112,6 +138,6 @@ function requestBootstrap(botId?: string, spaceId?: string) {
 function applyCapabilities(bootstrap: AppBootstrap): AppBootstrap {
   ticketBoardEnabled = bootstrap.me.ticketBoardEnabled;
   maxUploadSizeBytes = attachmentMaxBytes(bootstrap.me);
-  for (const listener of capabilityListeners) listener();
+  notifyCapabilities();
   return bootstrap;
 }
