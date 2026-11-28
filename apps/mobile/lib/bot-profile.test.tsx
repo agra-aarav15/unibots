@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { Routine } from "@unibot/contracts";
 import { notifyManager } from "@tanstack/react-query";
+import type { Routine } from "@unibot/contracts";
 import type { ReactNode } from "react";
 import { act, createElement, useEffect } from "react";
 import type { Root } from "react-dom/client";

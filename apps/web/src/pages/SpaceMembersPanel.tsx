@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { SpaceInvitation, SpaceMember } from "@unibot/contracts";
 import {
   Button,
@@ -9,7 +10,6 @@ import {
   DialogTitle,
   Input,
 } from "@unibot/ui-web";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { SettingsGroup, SettingsRow } from "../components/SettingsRows";

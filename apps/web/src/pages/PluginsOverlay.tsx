@@ -1,4 +1,5 @@
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
+import { queryOptions, skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
   CapabilityInstall,
   Connection,
@@ -53,7 +54,6 @@ import {
   NativeSelectOption,
   Spinner,
 } from "@unibot/ui-web";
-import { queryOptions, skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";

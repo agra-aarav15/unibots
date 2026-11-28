@@ -1,4 +1,6 @@
 // Import just the classifier: monitoring loads before the app, ahead of the full core barrel.
+
+import type * as SentryReact from "@sentry/react";
 import {
   isAbandonedRequest,
   isConnectionFailure,
@@ -10,7 +12,6 @@ import {
   isMonitoringUserId,
   sanitizeMonitoringEvent,
 } from "@unibot/logging/monitoring";
-import type * as SentryReact from "@sentry/react";
 import type { ErrorInfo } from "react";
 import { importChunk, recoveringByReload } from "./preload-recovery";
 

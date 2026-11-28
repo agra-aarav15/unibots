@@ -4,12 +4,7 @@
 import { contentKeyProviderFromEnv } from "@unibot/adapters";
 import { createAuth } from "@unibot/auth";
 import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@unibot/core";
-import {
-  createDb,
-  installSecurityEventStore,
-  recordSecurityEvent,
-  runAsSystem,
-} from "@unibot/db";
+import { createDb, installSecurityEventStore, recordSecurityEvent, runAsSystem } from "@unibot/db";
 import { loadEnv } from "../env.js";
 
 class ResetError extends Error {}

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { clearSpace, normalizeApiBase, saveApiBase } from "./api";
-import { pairWithComputer, pairingUrlAllowed } from "./pair-device";
+import { pairingUrlAllowed, pairWithComputer } from "./pair-device";
 import { saveSessionToken } from "./session";
 
 vi.mock("./api", () => ({
@@ -114,7 +114,10 @@ describe("pairWithComputer", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async () =>
-        Response.json({ json: { message: "That code is not valid. Start again." } }, { status: 400 }),
+        Response.json(
+          { json: { message: "That code is not valid. Start again." } },
+          { status: 400 },
+        ),
       ),
     );
 
@@ -153,9 +156,7 @@ describe("pairWithComputer", () => {
   it("reports a failure to save the address", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        Response.json({ json: { token: "session-token", apiUrl: PRIVATE_URL } }),
-      ),
+      vi.fn(async () => Response.json({ json: { token: "session-token", apiUrl: PRIVATE_URL } })),
     );
     saveBase.mockResolvedValue({ ok: false, error: "Could not save the address." });
 

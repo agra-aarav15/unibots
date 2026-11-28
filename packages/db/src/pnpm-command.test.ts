@@ -41,7 +41,11 @@ describe("pnpmCommand", () => {
 
   it("ignores an entry that is not a pnpm script, such as a wrapper", () => {
     expect(
-      pnpmCommand(["db:migrate"], { npm_execpath: "/usr/lib/node_modules/npm/bin/npm-cli.js" }, "linux"),
+      pnpmCommand(
+        ["db:migrate"],
+        { npm_execpath: "/usr/lib/node_modules/npm/bin/npm-cli.js" },
+        "linux",
+      ),
     ).toEqual({ file: "pnpm", args: ["db:migrate"] });
     expect(pnpmCommand(["db:migrate"], { npm_execpath: "relative/pnpm.cjs" }, "linux")).toEqual({
       file: "pnpm",

@@ -416,9 +416,7 @@
       if (state === null) throw new Error("Setup is not active");
       defaultLocalUrl = state.defaultLocalUrl;
       if (state.saved !== null) {
-        const modeInput = document.querySelector(
-          `input[name="mode"][value="${state.saved.mode}"]`,
-        );
+        const modeInput = document.querySelector(`input[name="mode"][value="${state.saved.mode}"]`);
         if (modeInput !== null) modeInput.checked = true;
         if (state.saved.mode === "existing") serverUrl.value = state.saved.serverUrl;
         if (state.saved.mode === "existing" && state.saved.headers) {

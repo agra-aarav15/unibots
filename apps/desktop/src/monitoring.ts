@@ -1,3 +1,4 @@
+import type * as ElectronSentry from "@sentry/electron/main";
 import type { ClientOperation, MonitoringConfig } from "@unibot/logging/monitoring";
 import {
   createClientErrorReporter,
@@ -5,7 +6,6 @@ import {
   nativeMonitoringDsn,
   sanitizeMonitoringEvent,
 } from "@unibot/logging/monitoring";
-import type * as ElectronSentry from "@sentry/electron/main";
 import { configureNativeCrashReporting, disableNativeCrashReporting } from "./native-crashes.js";
 
 const errors = createClientErrorReporter();

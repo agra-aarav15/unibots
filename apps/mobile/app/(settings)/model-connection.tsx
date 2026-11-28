@@ -877,9 +877,7 @@ export default function ModelConnection() {
       {feedbackAnchor === "connection" ? feedback : null}
       <NativeActionButton
         disabled={busy || (credential ? !cliDirty : !cliConnectionReady({ command, modelId }))}
-        label={
-          pending === "connect" ? t("Saving…") : credential ? t("Save") : t("Connect command")
-        }
+        label={pending === "connect" ? t("Saving…") : credential ? t("Save") : t("Connect command")}
         onPress={() => void connectKey(credential ? true : false)}
         style={{ marginTop: 12 }}
       />

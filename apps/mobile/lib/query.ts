@@ -1,6 +1,6 @@
-import type { RpcInput, RpcOutput, RpcPath } from "@unibot/contracts";
 import type { DataTag, QueryFunction, QueryKey } from "@tanstack/react-query";
 import { QueryClient } from "@tanstack/react-query";
+import type { RpcInput, RpcOutput, RpcPath } from "@unibot/contracts";
 import type { RpcArgs } from "./api";
 import { captureApiRequestContext, currentApiBase, rpc, selectedSpaceId } from "./api";
 import { t } from "./i18n";

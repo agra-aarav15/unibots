@@ -730,37 +730,41 @@ test("directional vector rim lights the silhouette edge without whitening the fa
     .getByRole("img", { name: "Idle", exact: true })
     .locator(".logo-avatar-art")
     .evaluate((node) => node.outerHTML);
-  const proof = await page.evaluate(async ({ art }) => {
-    const vector = async (src: string) => {
-      const image = new Image();
-      image.src = src;
-      await image.decode();
-      const canvas = document.createElement("canvas");
-      canvas.width = canvas.height = 1024;
-      const context = canvas.getContext("2d")!;
-      context.drawImage(image, 0, 0, 1024, 1024);
-      return context.getImageData(0, 0, 1024, 1024).data;
-    };
-    const data = await vector(
-      `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">${art}</svg>`)}`,
-    );
-    const rgba = (x: number, y: number) => Array.from(data.slice((y * 1024 + x) * 4, (y * 1024 + x) * 4 + 4));
-    // A row across the straight sides of the head, below the eyes and above the book.
-    const y = 420;
-    const opaque = Array.from({ length: 1024 }, (_, x) => x).filter((x) => rgba(x, y)[3]! > 245);
-    const left = opaque[0]!;
-    const right = opaque[opaque.length - 1]!;
-    const sample = (side: "left" | "right", inset: number) =>
-      rgba(side === "left" ? left + inset : right - inset, y);
-    return {
-      hasSilhouette: opaque.length > 400,
-      leftEdge: sample("left", 4),
-      rightEdge: sample("right", 4),
-      leftInside: sample("left", 40),
-      rightInside: sample("right", 40),
-      outsideAlpha: rgba(512, 20)[3],
-    };
-  }, { art });
+  const proof = await page.evaluate(
+    async ({ art }) => {
+      const vector = async (src: string) => {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 1024;
+        const context = canvas.getContext("2d")!;
+        context.drawImage(image, 0, 0, 1024, 1024);
+        return context.getImageData(0, 0, 1024, 1024).data;
+      };
+      const data = await vector(
+        `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 100 100">${art}</svg>`)}`,
+      );
+      const rgba = (x: number, y: number) =>
+        Array.from(data.slice((y * 1024 + x) * 4, (y * 1024 + x) * 4 + 4));
+      // A row across the straight sides of the head, below the eyes and above the book.
+      const y = 420;
+      const opaque = Array.from({ length: 1024 }, (_, x) => x).filter((x) => rgba(x, y)[3]! > 245);
+      const left = opaque[0]!;
+      const right = opaque[opaque.length - 1]!;
+      const sample = (side: "left" | "right", inset: number) =>
+        rgba(side === "left" ? left + inset : right - inset, y);
+      return {
+        hasSilhouette: opaque.length > 400,
+        leftEdge: sample("left", 4),
+        rightEdge: sample("right", 4),
+        leftInside: sample("left", 40),
+        rightInside: sample("right", 40),
+        outsideAlpha: rgba(512, 20)[3],
+      };
+    },
+    { art },
+  );
 
   expect(proof.hasSilhouette).toBe(true);
   // The rim brightens each edge over the flat interior on both sides.

@@ -154,9 +154,7 @@ function mount(saved: DesktopSetup | null): Harness {
     resolveCheck: (result) => checkCalls.shift()?.resolve(result),
     startResult,
     resolveAppState: (next) =>
-      stateCalls
-        .shift()
-        ?.resolve({ defaultLocalUrl: DEFAULT_LOCAL_URL, saved: next }),
+      stateCalls.shift()?.resolve({ defaultLocalUrl: DEFAULT_LOCAL_URL, saved: next }),
     resolveStackState: (state) => stackStateCalls.shift()?.resolve(state),
     pushStackState: (state) => {
       for (const listener of pushListeners) listener(state);

@@ -1,5 +1,5 @@
-import { CLI_PROVIDER_ID } from "@unibot/contracts";
 import type { ModelCredential } from "@unibot/contracts";
+import { CLI_PROVIDER_ID } from "@unibot/contracts";
 import { describe, expect, it } from "vitest";
 import type { ConnectionFormDraft } from "./model-connection-form.js";
 import {

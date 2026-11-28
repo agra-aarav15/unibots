@@ -28,7 +28,8 @@ function packageDirOf(entry: string, name: string): string {
       const parsed = JSON.parse(readFileSync(manifest, "utf8")) as { name?: string };
       if (parsed.name === name) return dir;
     }
-    if (dir === path.dirname(dir)) throw new Error(`Could not find the ${name} package above ${entry}`);
+    if (dir === path.dirname(dir))
+      throw new Error(`Could not find the ${name} package above ${entry}`);
   }
 }
 

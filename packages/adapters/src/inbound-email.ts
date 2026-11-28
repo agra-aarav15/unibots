@@ -33,7 +33,8 @@ class SignedInboundEmailSurface implements InboundEmailSurface {
   private sink: ((message: InboundEmailMessage) => Promise<void>) | null = null;
 
   constructor(private readonly config: SignedInboundEmailConfig) {
-    if (!config.secret.trim()) throw new Error("EMAIL_INBOUND_SECRET is required for inbound email");
+    if (!config.secret.trim())
+      throw new Error("EMAIL_INBOUND_SECRET is required for inbound email");
     if (!config.provider.trim()) throw new Error("inbound email needs a provider name");
     this.maxBodyBytes = config.maxBodyBytes ?? INBOUND_EMAIL_MAX_BODY_BYTES;
   }

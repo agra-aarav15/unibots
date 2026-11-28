@@ -32,7 +32,9 @@ async function requireSpaceOwner(deps: RouterContext["deps"], actor: Actor): Pro
     select: { role: true },
   });
   if (membership?.role !== "owner") {
-    throw new ORPCError("FORBIDDEN", { message: "Only a space owner can set the payment address." });
+    throw new ORPCError("FORBIDDEN", {
+      message: "Only a space owner can set the payment address.",
+    });
   }
 }
 
@@ -89,8 +91,11 @@ export function paymentRoutes(ctx: RouterContext) {
     return request;
   }
 
-  const settle = (actor: Actor, input: { id: string; note?: string }, status: "verified" | "rejected" | "cancelled") =>
-    decide(actor, input, status).catch((error: unknown) => asBadRequest(error));
+  const settle = (
+    actor: Actor,
+    input: { id: string; note?: string },
+    status: "verified" | "rejected" | "cancelled",
+  ) => decide(actor, input, status).catch((error: unknown) => asBadRequest(error));
 
   return {
     payments: {

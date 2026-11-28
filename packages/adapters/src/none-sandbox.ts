@@ -1,4 +1,3 @@
-import { SandboxUnconfiguredError } from "@unibot/adapter-kit";
 import type {
   AdapterContext,
   CommandRequest,
@@ -11,6 +10,7 @@ import type {
   SandboxProvider,
   ScreenRequest,
 } from "@unibot/adapter-kit";
+import { SandboxUnconfiguredError } from "@unibot/adapter-kit";
 
 export const NO_SANDBOX_MESSAGE =
   "Computers unavailable. Set SANDBOX_PROVIDER=docker with SANDBOX_SUPERVISOR_TOKEN, or use e2b, novita, daytona, or boat with its API key.";

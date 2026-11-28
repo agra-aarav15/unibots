@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
-import type { ScratchpadItem } from "@unibot/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ScratchpadItem } from "@unibot/contracts";
 import type { ReactNode } from "react";
 import { act } from "react";
 import type { Root } from "react-dom/client";

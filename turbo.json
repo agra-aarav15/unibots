@@ -8,12 +8,7 @@
     },
     "build": {
       "dependsOn": ["^build", "^generate"],
-      "env": [
-        "BETTER_AUTH_SECRET",
-        "DATABASE_URL",
-        "ENCRYPTION_KEY",
-        "GIT_SHA"
-      ],
+      "env": ["BETTER_AUTH_SECRET", "DATABASE_URL", "ENCRYPTION_KEY", "GIT_SHA"],
       "outputs": ["dist/**", "src/generated/**"]
     },
     "check": {

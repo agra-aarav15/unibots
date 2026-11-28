@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type {
   PluginSubmission,
   PluginSubmissionReview,
@@ -19,7 +20,6 @@ import {
   Textarea,
   toast,
 } from "@unibot/ui-web";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import type { FormEvent } from "react";
 import { useState } from "react";

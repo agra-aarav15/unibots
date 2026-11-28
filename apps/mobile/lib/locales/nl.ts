@@ -1,11 +1,12 @@
 export const NL_MESSAGES: Record<string, string> = {
-  "Command": "Opdracht",
+  Command: "Opdracht",
   "Command to run": "Uit te voeren opdracht",
   "Connect command": "Opdracht verbinden",
-  "Folder": "Map",
+  Folder: "Map",
   "Model name": "Modelnaam",
   "Working folder": "Werkmap",
-  "Use {prompt} for the message and {model} for the model name.": "Gebruik {prompt} voor het bericht en {model} voor de modelnaam.",
+  "Use {prompt} for the message and {model} for the model name.":
+    "Gebruik {prompt} voor het bericht en {model} voor de modelnaam.",
   "How other bots see it": "Hoe andere bots deze zien",
   "Share to": "Delen met",
   "{count} files": "{count} bestanden",

@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { MessagingChannelMembership, MessagingInstallationsStatus } from "@unibot/contracts";
 import { isRetryableError, messagingConnectOptions } from "@unibot/core";
 import { fetchFresh, writeSaved } from "@unibot/core/query";
@@ -11,7 +12,6 @@ import {
   NativeSelect,
   NativeSelectOption,
 } from "@unibot/ui-web";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";

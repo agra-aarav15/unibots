@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useQuery } from "@tanstack/react-query";
 import { ChatMarkdown } from "@unibot/chat-ui/web";
 import type { BotAvatarSet } from "@unibot/contracts";
 import { loadPeerHistory, peerConversations } from "@unibot/core";
@@ -11,7 +12,6 @@ import {
   DialogTitle,
   Spinner,
 } from "@unibot/ui-web";
-import { useQuery } from "@tanstack/react-query";
 import { XIcon } from "lucide-react";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { ArtifactFileCard } from "../components/ArtifactFileCard";

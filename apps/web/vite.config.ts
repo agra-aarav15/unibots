@@ -7,6 +7,8 @@ import net from "node:net";
 import path from "node:path";
 import tls from "node:tls";
 import { lingui } from "@lingui/vite-plugin";
+import babel from "@rolldown/plugin-babel";
+import tailwindcss from "@tailwindcss/vite";
 import type { DesktopStackProbeResponse } from "@unibot/contracts";
 import { buildIdAt } from "@unibot/contracts/client-build";
 import {
@@ -19,8 +21,6 @@ import {
   safeScreenProxyResponseHeaders,
   stripSensitiveHandshakeHeaders,
 } from "@unibot/core/node/screen-proxy-response";
-import babel from "@rolldown/plugin-babel";
-import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import type { PreviewServer, ViteDevServer } from "vite";
 import { defineConfig, loadEnv } from "vite";

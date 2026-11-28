@@ -6,7 +6,7 @@
 // built from the shared packages as well, and checking only `apps/web` meant an edit to a shared
 // component never triggered a rebuild, so the app kept serving the old interface.
 
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 /** Files and directories inside `apps/web` that the build reads. */
@@ -76,7 +76,9 @@ function newestIn(target) {
     const child = path.join(target, entry.name);
     newest = Math.max(
       newest,
-      entry.isDirectory() ? newestIn(child) : (statSync(child, { throwIfNoEntry: false })?.mtimeMs ?? 0),
+      entry.isDirectory()
+        ? newestIn(child)
+        : (statSync(child, { throwIfNoEntry: false })?.mtimeMs ?? 0),
     );
   }
   return newest;

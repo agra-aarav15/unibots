@@ -65,16 +65,16 @@ describe("sweepTicketWork", () => {
     await expect(
       sweepTicketWork({ prisma: d.prisma, jobs: d.jobs, ticketBoardEnabled: true }),
     ).resolves.toBe(2);
-    expect(wakeTicketAssignee).toHaveBeenNthCalledWith(
-      1,
-      expect.anything(),
-      { spaceId: "s1", ticketId: "t1", botId: "b1" },
-    );
-    expect(wakeTicketAssignee).toHaveBeenNthCalledWith(
-      2,
-      expect.anything(),
-      { spaceId: "s1", ticketId: "t2", botId: "b2" },
-    );
+    expect(wakeTicketAssignee).toHaveBeenNthCalledWith(1, expect.anything(), {
+      spaceId: "s1",
+      ticketId: "t1",
+      botId: "b1",
+    });
+    expect(wakeTicketAssignee).toHaveBeenNthCalledWith(2, expect.anything(), {
+      spaceId: "s1",
+      ticketId: "t2",
+      botId: "b2",
+    });
   });
 
   it("does not count a ticket whose owner is already working it", async () => {

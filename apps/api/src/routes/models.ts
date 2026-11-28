@@ -19,8 +19,8 @@ import {
 import type { ThinkingLevel } from "@unibot/contracts";
 import {
   backupChoiceKey,
-  canonicalPiProviderId,
   CLI_PROVIDER_ID,
+  canonicalPiProviderId,
   isOllamaCloudBaseUrl,
   OPENAI_COMPATIBLE_PROVIDER_ID,
   usableModelId,

@@ -44,7 +44,8 @@ describe("allowPairingAttempt", () => {
   it("counts each client separately", () => {
     const first = `test-${Math.random()}`;
     const second = `test-${Math.random()}`;
-    for (let attempt = 0; attempt < PAIRING_MAX_ATTEMPTS; attempt += 1) allowPairingAttempt(first, 0);
+    for (let attempt = 0; attempt < PAIRING_MAX_ATTEMPTS; attempt += 1)
+      allowPairingAttempt(first, 0);
     expect(allowPairingAttempt(first, 0)).toBe(false);
     expect(allowPairingAttempt(second, 0)).toBe(true);
   });
@@ -76,21 +77,24 @@ function pairingDeps(options: { desktopManaged?: boolean; secret?: string } = {}
   const deleteMany = vi.fn(async ({ where }: { where: { userId: string; usedAt: null } }) => {
     const before = rows.length;
     for (let index = rows.length - 1; index >= 0; index -= 1) {
-      if (rows[index]!.userId === where.userId && rows[index]!.usedAt === null) rows.splice(index, 1);
+      if (rows[index]!.userId === where.userId && rows[index]!.usedAt === null)
+        rows.splice(index, 1);
     }
     return { count: before - rows.length };
   });
-  const create = vi.fn(async ({ data }: { data: Omit<PairingRow, "id" | "attempts" | "usedAt" | "createdAt"> }) => {
-    const row: PairingRow = {
-      id: `pair-${rows.length + 1}`,
-      attempts: 0,
-      usedAt: null,
-      createdAt: new Date(),
-      ...data,
-    };
-    rows.push(row);
-    return row;
-  });
+  const create = vi.fn(
+    async ({ data }: { data: Omit<PairingRow, "id" | "attempts" | "usedAt" | "createdAt"> }) => {
+      const row: PairingRow = {
+        id: `pair-${rows.length + 1}`,
+        attempts: 0,
+        usedAt: null,
+        createdAt: new Date(),
+        ...data,
+      };
+      rows.push(row);
+      return row;
+    },
+  );
   const findUnique = vi.fn(
     async ({ where }: { where: { codeHash: string } }) =>
       rows.find((row) => row.codeHash === where.codeHash) ?? null,
@@ -110,7 +114,9 @@ function pairingDeps(options: { desktopManaged?: boolean; secret?: string } = {}
   const prisma = {
     devicePairing: { deleteMany, create, findUnique, updateMany },
     user: { findUnique: findUser },
-    securityEvent: { create: vi.fn(async ({ data }: { data: unknown }) => ({ id: "evt-1", ...(data as object) })) },
+    securityEvent: {
+      create: vi.fn(async ({ data }: { data: unknown }) => ({ id: "evt-1", ...(data as object) })),
+    },
   } as unknown as PrismaClient;
   const deps = {
     prisma,
@@ -179,17 +185,17 @@ describe("pairing.create", () => {
   it("is not reachable outside the app-managed local stack", async () => {
     const { deps } = pairingDeps({ desktopManaged: false });
     const rpc = client(deps, { actor: ACTOR });
-    await expect(
-      rpc.pairing.create({ url: "http://192.168.1.24:3100" }),
-    ).rejects.toMatchObject({ code: "NOT_FOUND" });
+    await expect(rpc.pairing.create({ url: "http://192.168.1.24:3100" })).rejects.toMatchObject({
+      code: "NOT_FOUND",
+    });
   });
 
   it("requires a signed-in owner", async () => {
     const { deps } = pairingDeps();
     const rpc = client(deps, {});
-    await expect(
-      rpc.pairing.create({ url: "http://192.168.1.24:3100" }),
-    ).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(rpc.pairing.create({ url: "http://192.168.1.24:3100" })).rejects.toMatchObject({
+      code: "UNAUTHORIZED",
+    });
   });
 });
 
@@ -257,7 +263,10 @@ describe("device.pair", () => {
     const phone = client(deps, { ip: freshIp() });
     await expect(
       phone.device.pair({ code: "000000", deviceName: "Phone", platform: "android" }),
-    ).rejects.toMatchObject({ code: "BAD_REQUEST", message: "That code is not valid. Start again." });
+    ).rejects.toMatchObject({
+      code: "BAD_REQUEST",
+      message: "That code is not valid. Start again.",
+    });
   });
 
   it("locks a device after five wrong codes, even for a correct one", async () => {

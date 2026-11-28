@@ -420,48 +420,48 @@ async function* spaceRecords(
           id: ticket.id,
           number: ticket.number,
           title: ticket.title,
-        description: ticket.description,
-        status: ticket.status,
-        priority: ticket.priority,
-        assigneeBotId: ownBot(ticket.assigneeBotId),
-        createdByBotId: ownBot(ticket.createdByBotId),
-        createdByExporter: ticket.createdByUserId === userId,
-        createdAt: iso(ticket.createdAt),
-        updatedAt: iso(ticket.updatedAt),
-        completedAt: isoOrNull(ticket.completedAt),
-      };
-      for (let cursor: { createdAt: Date; id: string } | null = null; ; ) {
-        const comments: Awaited<ReturnType<typeof prisma.ticketComment.findMany>> =
-          await prisma.ticketComment.findMany({
-            where: {
+          description: ticket.description,
+          status: ticket.status,
+          priority: ticket.priority,
+          assigneeBotId: ownBot(ticket.assigneeBotId),
+          createdByBotId: ownBot(ticket.createdByBotId),
+          createdByExporter: ticket.createdByUserId === userId,
+          createdAt: iso(ticket.createdAt),
+          updatedAt: iso(ticket.updatedAt),
+          completedAt: isoOrNull(ticket.completedAt),
+        };
+        for (let cursor: { createdAt: Date; id: string } | null = null; ; ) {
+          const comments: Awaited<ReturnType<typeof prisma.ticketComment.findMany>> =
+            await prisma.ticketComment.findMany({
+              where: {
+                ticketId: ticket.id,
+                ...(cursor
+                  ? {
+                      OR: [
+                        { createdAt: { gt: cursor.createdAt } },
+                        { createdAt: cursor.createdAt, id: { gt: cursor.id } },
+                      ],
+                    }
+                  : {}),
+              },
+              orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+              take: PAGE,
+            });
+          for (const comment of comments)
+            yield {
+              type: "ticket_comment",
+              id: comment.id,
               ticketId: ticket.id,
-              ...(cursor
-                ? {
-                    OR: [
-                      { createdAt: { gt: cursor.createdAt } },
-                      { createdAt: cursor.createdAt, id: { gt: cursor.id } },
-                    ],
-                  }
-                : {}),
-            },
-            orderBy: [{ createdAt: "asc" }, { id: "asc" }],
-            take: PAGE,
-          });
-        for (const comment of comments)
-          yield {
-            type: "ticket_comment",
-            id: comment.id,
-            ticketId: ticket.id,
-            authorBotId: ownBot(comment.authorBotId),
-            authoredByExporter: comment.authorUserId === userId,
-            body: comment.body,
-            createdAt: iso(comment.createdAt),
-          };
-        if (comments.length < PAGE) break;
-        cursor = comments.at(-1)!;
+              authorBotId: ownBot(comment.authorBotId),
+              authoredByExporter: comment.authorUserId === userId,
+              body: comment.body,
+              createdAt: iso(comment.createdAt),
+            };
+          if (comments.length < PAGE) break;
+          cursor = comments.at(-1)!;
+        }
       }
-    }
-    if (tickets.length < PAGE) break;
+      if (tickets.length < PAGE) break;
       number = tickets.at(-1)!.number;
     }
   }

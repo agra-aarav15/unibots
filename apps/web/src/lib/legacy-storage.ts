@@ -3,8 +3,7 @@
  * owns a renamed key reads the old name once, copies it to the new name and clears the old one.
  * This is the shape `last-user.ts` established; these helpers keep it in one place.
  */
-type ReadableStorage = Pick<Storage, "getItem"> &
-  Partial<Pick<Storage, "setItem" | "removeItem">>;
+type ReadableStorage = Pick<Storage, "getItem"> & Partial<Pick<Storage, "setItem" | "removeItem">>;
 type RemovableStorage = Partial<Pick<Storage, "setItem" | "removeItem">>;
 
 /** Reads the current key, or moves the pre-rename name forward the one time it is found. */

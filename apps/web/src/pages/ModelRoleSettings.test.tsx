@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { i18n } from "@lingui/core";
-import type { ModelCatalogEntry, ModelRoleView as Settings } from "@unibot/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ModelCatalogEntry, ModelRoleView as Settings } from "@unibot/contracts";
 import type { ComponentProps, ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";

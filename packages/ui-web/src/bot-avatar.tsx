@@ -392,4 +392,3 @@ export function BotShapePreview({
     </button>
   );
 }
-

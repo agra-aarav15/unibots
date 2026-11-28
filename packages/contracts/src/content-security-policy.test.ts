@@ -158,5 +158,3 @@ describe("operator-added origins", () => {
     expect(contentSecurityPolicyFor(HTML_VIEWER_PATH, extended)).toBe("frame-ancestors 'self'");
   });
 });
-
-

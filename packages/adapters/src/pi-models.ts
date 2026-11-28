@@ -7,8 +7,8 @@ import {
   canonicalPiProviderId,
   MODEL_KEY_REJECTED_ERROR,
 } from "@unibot/contracts";
-import { LOCAL_PROVIDER_ID, registerLocalProvider } from "./pi-local-provider.js";
 import { registerCliCatalog } from "./pi-cli-provider.js";
+import { LOCAL_PROVIDER_ID, registerLocalProvider } from "./pi-local-provider.js";
 import { applyPiModelCompatibility } from "./pi-model-compat.js";
 import { loadProviderOAuth, SUBSCRIPTION_SIGN_IN_PROVIDERS } from "./pi-oauth.js";
 import {

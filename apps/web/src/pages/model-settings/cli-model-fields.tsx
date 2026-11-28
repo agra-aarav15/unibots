@@ -63,7 +63,10 @@ export function CliModelFields({
           className="mt-2 h-10 font-mono text-foreground"
         />
       </label>
-      <Disclosure className="mt-3 text-[13.5px] text-muted-foreground" summary={<Trans>Setup help</Trans>}>
+      <Disclosure
+        className="mt-3 text-[13.5px] text-muted-foreground"
+        summary={<Trans>Setup help</Trans>}
+      >
         <p className="mt-1">
           <Trans>
             Use {CLI_PROMPT_PLACEHOLDER} for the message and {CLI_MODEL_PLACEHOLDER} for the model

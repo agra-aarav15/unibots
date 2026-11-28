@@ -1,4 +1,6 @@
 // Import just the classifier: monitoring loads before the app, ahead of the full core barrel.
+
+import type * as NativeSentry from "@sentry/react-native";
 import { isAbandonedRequest, isConnectionFailure } from "@unibot/core/user-error";
 import type { ClientOperation, MonitoringConfig } from "@unibot/logging/monitoring";
 import {
@@ -7,7 +9,6 @@ import {
   nativeMonitoringDsn,
   sanitizeMonitoringEvent,
 } from "@unibot/logging/monitoring";
-import type * as NativeSentry from "@sentry/react-native";
 import type { NativeApplication, StartupErrorStorage } from "./startup-error";
 import {
   clearStartupError,

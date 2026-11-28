@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { PaymentWalletStatus } from "@unibot/contracts";
 import { writeSaved } from "@unibot/core/query";
 import {
@@ -11,7 +12,6 @@ import {
   AlertDialogTitle,
   Button,
 } from "@unibot/ui-web";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { SettingsGroup, SettingsRow } from "../components/SettingsRows";

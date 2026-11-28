@@ -1,11 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useEffect, useState } from "react";
 import { Button } from "@unibot/ui-web";
+import { useEffect, useState } from "react";
 import { fetchAuthCapabilities } from "../lib/auth-capabilities";
 import { desktopBridge } from "../lib/desktop";
-import { SettingsGroup, SettingsRow } from "./SettingsRows";
 import { rpc } from "../lib/rpc";
 import { errorText } from "../lib/user-error";
+import { SettingsGroup, SettingsRow } from "./SettingsRows";
 
 function expiryLabel(expiresAt: string, now: number): string {
   const seconds = Math.max(0, Math.round((Date.parse(expiresAt) - now) / 1000));

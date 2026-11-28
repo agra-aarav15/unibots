@@ -93,10 +93,7 @@ test("reports the build id the build wrote", (t) => {
 test("takes only workspace dependencies as inputs, not published packages", (t) => {
   const { root } = fixture(t);
   assert.deepEqual(workspacePackageNames(path.join(root, "apps", "web")), ["@unibot/ui-web"]);
-  assert.equal(
-    workspacePackageDir(root, "@unibot/ui-web"),
-    path.join(root, "packages", "ui-web"),
-  );
+  assert.equal(workspacePackageDir(root, "@unibot/ui-web"), path.join(root, "packages", "ui-web"));
   assert.equal(workspacePackageDir(root, "@unibot/absent"), undefined);
   assert.ok(
     webBuildInputs(root).includes(path.join(root, "packages", "ui-web")),

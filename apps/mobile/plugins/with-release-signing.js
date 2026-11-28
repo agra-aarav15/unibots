@@ -4,6 +4,7 @@
 //
 // Secrets (never committed): ANDROID_KEYSTORE_PATH, ANDROID_KEYSTORE_PASSWORD,
 // ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD.
+// biome-ignore-all lint/correctness/useHookAtTopLevel: an Expo config plugin, not a React hook
 const fs = require("node:fs");
 const { withAppBuildGradle } = require("expo/config-plugins");
 
@@ -59,9 +60,7 @@ const GUARDED = `def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
             }`;
 
 function guardReleaseKeystore(contents) {
-  return contents.includes(EXPO_UNGUARDED)
-    ? contents.replace(EXPO_UNGUARDED, GUARDED)
-    : contents;
+  return contents.includes(EXPO_UNGUARDED) ? contents.replace(EXPO_UNGUARDED, GUARDED) : contents;
 }
 
 module.exports = function withReleaseSigning(config) {

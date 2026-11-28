@@ -1,9 +1,5 @@
 import { expect, it } from "vitest";
-import {
-  LOGO_BODY_PATH,
-  LOGO_LEFT_HAND_PATH,
-  LOGO_RIGHT_HAND_PATH,
-} from "./logo-avatar-art.js";
+import { LOGO_BODY_PATH, LOGO_LEFT_HAND_PATH, LOGO_RIGHT_HAND_PATH } from "./logo-avatar-art.js";
 
 type Point = [number, number];
 

@@ -1,5 +1,5 @@
 import type { Board, RunActivityRow, Ticket, TicketStatus } from "@unibot/contracts";
-import { TICKET_STATUSES, isTicketCompletedStatus } from "@unibot/contracts";
+import { isTicketCompletedStatus, TICKET_STATUSES } from "@unibot/contracts";
 
 /**
  * The home screen's view model. It is deliberately plain: the page renders whatever this returns,
@@ -47,9 +47,10 @@ function columnOrder(status: TicketStatus): number {
 
 /** One board's counts plus its open tickets, in column order. */
 export function summarizeBoard(board: Board, tickets: readonly Ticket[]): BoardSummary {
-  const counts = Object.fromEntries(
-    TICKET_STATUSES.map((status) => [status, 0]),
-  ) as Record<TicketStatus, number>;
+  const counts = Object.fromEntries(TICKET_STATUSES.map((status) => [status, 0])) as Record<
+    TicketStatus,
+    number
+  >;
   const open: Ticket[] = [];
   for (const ticket of tickets) {
     counts[ticket.status] += 1;

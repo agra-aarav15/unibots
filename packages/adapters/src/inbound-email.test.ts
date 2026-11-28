@@ -38,10 +38,17 @@ describe("inbound email payloads", () => {
   });
 
   it("falls back to stripped HTML, and rejects a payload with no stable id", () => {
-    const htmlOnly = { id: "evt-2", from: "a@b.com", to: "c@d.com", html: "<p>Hello <b>there</b></p>" };
+    const htmlOnly = {
+      id: "evt-2",
+      from: "a@b.com",
+      to: "c@d.com",
+      html: "<p>Hello <b>there</b></p>",
+    };
     expect(parseInboundEmail(JSON.stringify(htmlOnly), "email")?.text).toBe("Hello there");
     // No `id` and no `messageId` means the reply cannot be deduped, so it is refused.
-    expect(parseInboundEmail(JSON.stringify({ from: "a@b.com", to: "c@d.com", text: "hi" }), "email")).toBeNull();
+    expect(
+      parseInboundEmail(JSON.stringify({ from: "a@b.com", to: "c@d.com", text: "hi" }), "email"),
+    ).toBeNull();
   });
 
   it("reads Name <address> and a bare address", () => {

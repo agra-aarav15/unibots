@@ -1,4 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
+import type { QueryKey } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { SpaceSetting } from "@unibot/contracts";
 import { writeSaved } from "@unibot/core/query";
 import {
@@ -12,8 +14,6 @@ import {
   AlertDialogTitle,
   Button,
 } from "@unibot/ui-web";
-import type { QueryKey } from "@tanstack/react-query";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { ApprovalRulesSettings } from "../components/ApprovalRulesSettings";

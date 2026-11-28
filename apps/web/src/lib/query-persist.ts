@@ -1,4 +1,4 @@
-import type { DehydratedState, QueryKey, QueryClient } from "@tanstack/react-query";
+import type { DehydratedState, QueryClient, QueryKey } from "@tanstack/react-query";
 import { dehydrate, hydrate } from "@tanstack/react-query";
 import { lastQueryUser } from "./last-user";
 

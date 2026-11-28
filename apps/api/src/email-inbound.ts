@@ -1,5 +1,5 @@
-import { EMAIL_UNSUBSCRIBE_PATH, unsubscribeEmailContact } from "@unibot/adapters";
 import type { InboundEmailSurface } from "@unibot/adapter-kit";
+import { EMAIL_UNSUBSCRIBE_PATH, unsubscribeEmailContact } from "@unibot/adapters";
 import type { PrismaClient } from "@unibot/db";
 import { Hono } from "hono";
 

@@ -1,3 +1,4 @@
+import { ORPCError } from "@orpc/server";
 import {
   EMAIL_OUTREACH_ALREADY_STARTED,
   EMAIL_OUTREACH_SUPPRESSED,
@@ -5,7 +6,6 @@ import {
   suppressEmailContact,
 } from "@unibot/adapters";
 import type { Actor } from "@unibot/contracts";
-import { ORPCError } from "@orpc/server";
 import type { RouterContext } from "./context.js";
 
 /** One bot's email outreach: who it has reached out to, and the controls to start and stop. */

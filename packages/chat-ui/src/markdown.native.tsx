@@ -1,5 +1,3 @@
-import type { ColorTokens, ResolvedAppearance } from "@unibot/ui-tokens";
-import { darkTokens, fontWeight, MAX_FONT_SCALE, typeScale } from "@unibot/ui-tokens";
 import type {
   ASTNode,
   MarkdownStyleMap,
@@ -11,6 +9,8 @@ import Markdown, {
   renderRules as libraryRenderRules,
   MarkdownStream,
 } from "@ronradtke/react-native-markdown-display";
+import type { ColorTokens, ResolvedAppearance } from "@unibot/ui-tokens";
+import { darkTokens, fontWeight, MAX_FONT_SCALE, typeScale } from "@unibot/ui-tokens";
 import { Highlight, themes } from "prism-react-renderer";
 import type { ComponentType, ReactNode } from "react";
 import { createContext, memo, useCallback, useContext, useMemo, useState } from "react";

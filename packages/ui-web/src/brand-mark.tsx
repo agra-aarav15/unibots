@@ -71,7 +71,12 @@ export function Wordmark({
   return (
     <span className={cn("flex items-center gap-3", className)}>
       <BrandMark className={cn("h-10 w-auto", markClassName)} />
-      <span className={cn("text-[28px] leading-none tracking-tight text-foreground font-semibold", textClassName)}>
+      <span
+        className={cn(
+          "text-[28px] leading-none tracking-tight text-foreground font-semibold",
+          textClassName,
+        )}
+      >
         UniBot
       </span>
     </span>

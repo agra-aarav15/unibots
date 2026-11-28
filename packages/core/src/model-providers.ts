@@ -1,7 +1,7 @@
 import type { ModelCatalogEntry } from "@unibot/contracts";
 import {
-  canonicalPiProviderId,
   CLI_PROVIDER_ID,
+  canonicalPiProviderId,
   DEFAULT_MODEL_MAX_TOKENS,
   normalizeOpenAiCompatibleBaseUrl,
   OPENAI_COMPATIBLE_PROVIDER_ID,

@@ -168,7 +168,10 @@ function resolvePathProgram(
 }
 
 /** npm's `.cmd` wrapper: `... & "%_prog%" "%dp0%\node_modules\...\script.js" %*`. */
-function parseWindowsShim(text: string, directory: string): { file: string; prefix: string[] } | undefined {
+function parseWindowsShim(
+  text: string,
+  directory: string,
+): { file: string; prefix: string[] } | undefined {
   const exec = text
     .split(/\r?\n/)
     .filter((line) => line.includes("%*"))

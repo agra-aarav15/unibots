@@ -250,9 +250,9 @@ describe("startup target", () => {
   it("keeps a saved setup ahead of what is running, and lets an address override both", () => {
     const local = { reachableLocalUrl: DEFAULT_LOCAL_API_URL };
     expect(resolveStartupTarget({ ...local, saved })).toMatchObject({ source: "saved" });
-    expect(resolveStartupTarget({ ...local, saved, envUrl: "http://127.0.0.1:4321" })).toMatchObject(
-      { source: "env", url: "http://127.0.0.1:4321" },
-    );
+    expect(
+      resolveStartupTarget({ ...local, saved, envUrl: "http://127.0.0.1:4321" }),
+    ).toMatchObject({ source: "env", url: "http://127.0.0.1:4321" });
     expect(resolveStartupTarget({ ...local, saved, forceSetup: true })).toEqual({ kind: "setup" });
   });
 });

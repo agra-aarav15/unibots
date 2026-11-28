@@ -9,8 +9,7 @@
 /* Web type: the app's own face, with the system stack as the fallback while it loads. The
    web app loads the font file in `apps/web`; mobile sets its type natively. */
 @theme {
-  --font-sans:
-    "Inter Tight Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter Tight Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
     monospace;
@@ -612,17 +611,35 @@
     transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
   transition-delay: var(--unibot-reveal-delay, 0ms);
 }
-.unibot-reveal[data-reveal="shown"] { opacity: 1; transform: none; }
-.unibot-blurtext-word { display: inline-block; opacity: 0; will-change: opacity, filter, transform; }
+.unibot-reveal[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+}
+.unibot-blurtext-word {
+  display: inline-block;
+  opacity: 0;
+  will-change: opacity, filter, transform;
+}
 [data-reveal="shown"] .unibot-blurtext-word {
   animation: unibot-word-in 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
   animation-delay: var(--unibot-word-delay, 0ms);
 }
 @keyframes unibot-word-in {
-  from { opacity: 0; filter: blur(7px); transform: translateY(0.28em); }
-  to { opacity: 1; filter: blur(0); transform: none; }
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(0.28em);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
 }
-.unibot-spotlight { position: relative; isolation: isolate; }
+.unibot-spotlight {
+  position: relative;
+  isolation: isolate;
+}
 .unibot-spotlight::before {
   content: "";
   position: absolute;
@@ -637,9 +654,12 @@
     transparent 68%
   );
 }
-.unibot-spotlight[data-spotlight="on"]::before { opacity: 1; }
+.unibot-spotlight[data-spotlight="on"]::before {
+  opacity: 1;
+}
 @media (prefers-reduced-motion: reduce) {
-  .unibot-reveal, [data-reveal="shown"] .unibot-blurtext-word {
+  .unibot-reveal,
+  [data-reveal="shown"] .unibot-blurtext-word {
     opacity: 1;
     transform: none;
     filter: none;

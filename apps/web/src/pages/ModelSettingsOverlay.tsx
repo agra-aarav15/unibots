@@ -33,7 +33,11 @@ import type { ModelRoleConnectIntent } from "./ModelRoleSettings";
 import { ModelRoleSettings } from "./ModelRoleSettings";
 import { CliModelFields } from "./model-settings/cli-model-fields";
 import { CompatibleModelFields } from "./model-settings/compatible-model-fields";
-import { CliKeyControls, CompatibleKeyControls, ConnectionControls } from "./model-settings/connection-controls";
+import {
+  CliKeyControls,
+  CompatibleKeyControls,
+  ConnectionControls,
+} from "./model-settings/connection-controls";
 import { ConnectionNameField, ProvidersSection } from "./model-settings/providers-section";
 import type { ConnectableProvider } from "./model-settings/role-model-picker";
 import { SpaceBotsModelNotice } from "./model-settings/space-bots-model";

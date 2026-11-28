@@ -60,7 +60,8 @@ export async function migrateLegacyStorage(store: KeyValueStore = SecureStore): 
       try {
         const previous = await store.getItemAsync(legacy);
         if (previous === null) return;
-        if ((await store.getItemAsync(current)) === null) await store.setItemAsync(current, previous);
+        if ((await store.getItemAsync(current)) === null)
+          await store.setItemAsync(current, previous);
         await store.deleteItemAsync(legacy);
       } catch {
         // Storage unavailable: keep the legacy value and retry on the next launch.

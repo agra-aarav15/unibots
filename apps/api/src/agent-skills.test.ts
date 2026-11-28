@@ -76,7 +76,8 @@ describe("built-in skill precedence in the API", () => {
       ]);
       await expect(service.listWithContent(actor)).resolves.toEqual([
         ...BUILTIN_AGENT_SKILLS.filter((skill) => skill.name.toLowerCase() !== "interrogate").map(
-          (skill) => expect.objectContaining({ id: `builtin:${skill.name}`, content: skill.content }),
+          (skill) =>
+            expect.objectContaining({ id: `builtin:${skill.name}`, content: skill.content }),
         ),
         expect.objectContaining({ id: "saved-1", content: expect.stringContaining("Saved steps") }),
       ]);
