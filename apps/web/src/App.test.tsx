@@ -27,6 +27,9 @@ vi.mock("@lingui/react/macro", () => ({
 vi.mock("./lib/bootstrap", () => ({
   getTicketBoardEnabled: () => capability.enabled,
   subscribeTicketBoardEnabled: () => () => {},
+  // The capability is already known here, so the gate redirects instead of waiting.
+  ticketBoardCapabilityKnown: () => true,
+  ensureTicketBoardCapability: () => {},
 }));
 vi.mock("./lib/auth", () => ({
   authClient: {
@@ -105,19 +108,22 @@ it("loads the board chunk only after bootstrap enables the route", async () => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   const container = document.createElement("div");
   const root = createRoot(container);
-  const render = () => (
-    <MemoryRouter initialEntries={["/app/board"]}>
+  const render = (key = "board") => (
+    <MemoryRouter key={key} initialEntries={["/app/board"]}>
       <App />
     </MemoryRouter>
   );
   try {
     await act(async () => root.render(render()));
     expect(container.textContent).toBe("Shell");
-    expect(capability.screen).toHaveBeenCalledExactlyOnceWith({ screen: "board", surface: "web" });
+    // The disabled deployment redirects the deep link to the chat, so the screen is reported for
+    // the board first and then for where the visitor lands.
+    expect(capability.screen).toHaveBeenCalledWith({ screen: "board", surface: "web" });
     expect(capability.boardLoaded).not.toHaveBeenCalled();
     capability.enabled = true;
     await act(async () => {
-      root.render(render());
+      // A fresh router opens the address again now that the deployment answers "on".
+      root.render(render("board-enabled"));
       await new Promise((resolve) => setTimeout(resolve, 0));
     });
     expect(capability.boardLoaded).toHaveBeenCalledOnce();

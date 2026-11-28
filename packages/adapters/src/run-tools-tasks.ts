@@ -187,6 +187,12 @@ export const taskTools: ToolHandlers = {
     }
     const currency =
       args.currency !== undefined ? String(args.currency).trim().toUpperCase() : undefined;
+    // A model that has no ticket often sends an empty id rather than omitting it; that is "none",
+    // not an unknown ticket, because the request is allowed without one.
+    const ticketId =
+      args.ticketId !== undefined && String(args.ticketId).trim()
+        ? String(args.ticketId).trim()
+        : undefined;
     const request = await createPaymentRequest(deps, {
       spaceId: run.spaceId,
       botId: bot.id,
@@ -194,7 +200,7 @@ export const taskTools: ToolHandlers = {
       ...(currency ? { currency } : {}),
       ...(args.description !== undefined ? { description: String(args.description) } : {}),
       ...(args.customer !== undefined ? { customer: String(args.customer) } : {}),
-      ...(args.ticketId !== undefined ? { ticketId: String(args.ticketId) } : {}),
+      ...(ticketId ? { ticketId } : {}),
     }).catch((error: unknown) => {
       if (
         error instanceof Error &&
