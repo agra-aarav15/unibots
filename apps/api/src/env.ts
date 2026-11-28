@@ -122,6 +122,9 @@ export interface AppEnv {
   emailApiKey?: string;
   emailFrom: string | undefined;
   emailReplyTo?: string;
+  /** Inbound-email forwarder name and its webhook signing secret; unset disables reply handling. */
+  emailInboundProvider?: string;
+  emailInboundSecret?: string;
   /** Billing turns on only when all three are set; self-hosted installs leave them unset. */
   stripeSecretKey: string | undefined;
   stripeWebhookSecret: string | undefined;
@@ -298,6 +301,8 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
     emailApiKey: optional(source.EMAIL_API_KEY),
     emailFrom: optional(source.EMAIL_FROM),
     emailReplyTo: optional(source.EMAIL_REPLY_TO),
+    emailInboundProvider: optional(source.EMAIL_INBOUND_PROVIDER),
+    emailInboundSecret: optional(source.EMAIL_INBOUND_SECRET),
     welcomeEmailEnabled: source.WELCOME_EMAIL_ENABLED === "true",
     stripeSecretKey: optional(source.STRIPE_SECRET_KEY),
     stripeWebhookSecret: optional(source.STRIPE_WEBHOOK_SECRET),
