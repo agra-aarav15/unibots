@@ -51,9 +51,18 @@ test("bot settings open Avatar Studio on the Bot tab", async ({ page }, testInfo
   await expect(studio.locator(".unibot-organic-avatar")).toHaveCount(1);
 
   await captureScreenshot(page, testInfo, "avatar-studio-bot-tab");
+  // The icon set saves on its own, queued behind the earlier edits; wait for it before reloading,
+  // or the reload cancels it and the tab reopens on the other set.
+  const iconSetSaved = page.waitForResponse(
+    (response) =>
+      response.url().includes("/rpc/bots/update") &&
+      response.ok() &&
+      (response.request().postData() ?? "").replace(/\s+/g, "").includes('"avatarSet":"unibot"'),
+  );
   await studio.getByRole("tab", { name: "UniBot", exact: true }).click();
   await expect(studio.locator(".unibot-logo-avatar").first()).toBeVisible();
   await studio.getByRole("button", { name: "Done", exact: true }).click();
+  await iconSetSaved;
   await page.reload();
   await openBotPanelTab(page, "Computer");
   await page.getByTestId("bot-settings").getByTestId("avatar-studio-trigger").click();
