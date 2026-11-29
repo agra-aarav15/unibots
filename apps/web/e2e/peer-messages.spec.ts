@@ -224,6 +224,7 @@ async function openFoldedPeerReply(page: Page, name: string, testInfo: TestInfo)
   await completeOnboarding(page);
   await page.goto("/app");
   await page.waitForURL(/\/app\/[^/]+$/);
+  const chiefId = activeBotId(page);
 
   const researcher = await rpc<{ id: string }>(page, "bots/create", {
     name: "Researcher",
@@ -261,14 +262,14 @@ async function openFoldedPeerReply(page: Page, name: string, testInfo: TestInfo)
   ).toBeVisible({ timeout: 60_000 });
   const reply = transcript.getByText(foldedReplyText);
   await expect(reply).toHaveCount(0);
-  return { researcher, chiefComposer, transcript, reply };
+  return { researcher, chiefId, chiefComposer, transcript, reply };
 }
 
 test(
   "folds a peer run's reply under its marker and keeps its ask inline",
   { tag: "@nightly" },
   async ({ page }, testInfo) => {
-    const { researcher, chiefComposer, transcript, reply } = await openFoldedPeerReply(
+    const { researcher, chiefId, chiefComposer, transcript, reply } = await openFoldedPeerReply(
       page,
       "peer-fold",
       testInfo,
@@ -303,7 +304,9 @@ test(
 
     // An ask from the woken run stays inline in the recipient's thread; its text folds.
     await expect(page.getByRole("button", { name: "Send" })).toBeVisible({ timeout: 60_000 });
-    await page.goto("/app");
+    // `/app` reopens the last chat, which is Researcher's, so open Chief's thread explicitly.
+    await page.goto(`/app/${chiefId}`);
+    await page.waitForURL(new RegExp(`/app/${chiefId}$`));
     await chiefComposer.fill("message the bot named Researcher saying which city peer-fold-beta");
     await chiefComposer.press("Enter");
     await expect(page.getByRole("button", { name: "Send" })).toBeVisible({ timeout: 60_000 });

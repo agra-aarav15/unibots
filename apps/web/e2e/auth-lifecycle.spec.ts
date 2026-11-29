@@ -25,14 +25,16 @@ test(
       });
     });
 
+    // The app asks for capabilities at mount to learn whether this server names a local owner,
+    // so the request is made while the session is still pending — watch for it before navigating.
+    const capabilitiesRequested = page.waitForRequest("**/api/auth/capabilities");
     await page.goto("/sign-up");
     await expect(page.locator('[data-unibot-app-state="session-pending"]')).toBeVisible();
     await expect(page.locator("#root")).toHaveText("");
     await captureScreenshot(page, testInfo, "signup-session-pending");
 
-    const capabilitiesRequested = page.waitForRequest("**/api/auth/capabilities");
-    releaseSession();
     await capabilitiesRequested;
+    releaseSession();
     await expect(page.locator('[data-unibot-app-state="ready"]')).toBeVisible();
     await expect(page.locator("#root")).toHaveText("");
     await captureScreenshot(page, testInfo, "signup-options-pending");
