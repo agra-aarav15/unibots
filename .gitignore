@@ -27,6 +27,8 @@ playwright-report
 data
 apps/**/data
 .tmp
+# Data directory written by the day 2 slice runner.
+.day2-slice
 .DS_Store
 apps/web/dist
 apps/desktop/dist
