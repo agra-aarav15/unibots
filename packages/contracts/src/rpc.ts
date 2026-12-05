@@ -1265,6 +1265,9 @@ export const appContract = {
         }),
       ),
     listVersions: oc.input(z.object({ familyId: Id })).output(z.array(ArtifactVersionSchema)),
+    approve: oc
+      .input(z.object({ id: Id }))
+      .output(z.object({ id: Id, deliveryApprovedAt: z.string(), deliveryApprovedBy: z.string() })),
     create: oc
       .input(
         threadTarget.and(

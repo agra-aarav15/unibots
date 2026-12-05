@@ -466,6 +466,30 @@ export async function listArtifactVersions(
   }));
 }
 
+// Keeps the first approval: a repeat approve neither moves the timestamp nor changes the approver.
+export async function approveArtifact(
+  deps: { prisma: Pick<PrismaClient, "artifact"> },
+  actor: ArtifactOwner,
+  input: { id: string },
+) {
+  const scope = { id: input.id, spaceId: actor.spaceId, userId: actor.userId };
+  const now = new Date();
+  await deps.prisma.artifact.updateMany({
+    where: { ...scope, deliveryApprovedAt: null },
+    data: { deliveryApprovedAt: now, deliveryApprovedBy: actor.userId },
+  });
+  const row = await deps.prisma.artifact.findFirst({
+    where: scope,
+    select: { id: true, deliveryApprovedAt: true, deliveryApprovedBy: true },
+  });
+  if (!row || !row.deliveryApprovedAt || !row.deliveryApprovedBy) throw new IsolationError();
+  return {
+    id: row.id,
+    deliveryApprovedAt: row.deliveryApprovedAt.toISOString(),
+    deliveryApprovedBy: row.deliveryApprovedBy,
+  };
+}
+
 type ArtifactMember = { id: string; storageKey: string; botId: string | null };
 
 // Delete each blob before its row, and the root only while it has no versions.

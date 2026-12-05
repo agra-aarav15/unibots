@@ -7,6 +7,7 @@ import { AttachmentValidationError } from "@unibot/core";
 import { IsolationError, parseComputerMode } from "@unibot/db";
 import {
   ArtifactListCursorError,
+  approveArtifact,
   createOwnedArtifact,
   deleteArtifactFamily,
   getOwnedArtifact,
@@ -63,6 +64,9 @@ export function contentRoutes(ctx: RouterContext) {
       }),
       listVersions: authed.artifacts.listVersions.handler(async ({ context, input }) => {
         return listArtifactVersions(deps, context.actor, input);
+      }),
+      approve: authed.artifacts.approve.handler(async ({ context, input }) => {
+        return approveArtifact(deps, context.actor, input);
       }),
       create: authed.artifacts.create.handler(async ({ context, input }) => {
         const botId = input.botId

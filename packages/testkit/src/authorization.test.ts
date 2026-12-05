@@ -338,6 +338,7 @@ describeWithDatabase("API authorization and resource isolation", () => {
       ["artifacts/create"],
       ["artifacts/get"],
       ["artifacts/getById"],
+      ["artifacts/approve", { id: "missing-artifact" }],
       ["artifacts/remove"],
       ["usage/list"],
       ["usage/summary"],

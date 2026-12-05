@@ -1478,6 +1478,9 @@ model Artifact {
   version        Int        @default(1)
   // Client-chosen per upload so a retried upload that already landed returns this row.
   clientNonce    String?
+  // Set when a human approves the artifact as a deliverable; null until then.
+  deliveryApprovedAt DateTime?
+  deliveryApprovedBy String?   // the approving user's id
 
   @@unique([spaceId, userId, clientNonce])
   @@index([spaceId, botId])
