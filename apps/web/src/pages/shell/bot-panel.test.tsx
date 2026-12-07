@@ -739,6 +739,15 @@ describe("BotSettings avatar set persistence", () => {
       container.querySelector('[aria-label="Avatar set"]')?.getAttribute("data-avatar-set"),
     ).toBe("unibot");
   });
+
+  it("adopts a profile-only change that keeps the message stamp", async () => {
+    await render("Billing", { avatarSet: "organic" });
+    const control = () => container.querySelector('[aria-label="Avatar set"]')!;
+    expect(control().getAttribute("data-avatar-set")).toBe("organic");
+    // A roster reply after a profile save keeps the newest message time, so the stamp is unchanged.
+    await render("Billing", { avatarSet: "unibot" });
+    expect(control().getAttribute("data-avatar-set")).toBe("unibot");
+  });
 });
 
 describe("BotSettings cached data", () => {

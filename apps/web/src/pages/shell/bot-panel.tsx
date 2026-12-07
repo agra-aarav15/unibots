@@ -254,20 +254,19 @@ export function BotSettings({
     ) => Promise<void>
   >(async () => undefined);
   // The panel can open on a cached bot. When a newer copy arrives, every field not edited since
-  // follows it, so a later save does not send the cached values back over it. A copy that is not
-  // newer (a roster read from before a save) is ignored.
+  // follows it, so a later save does not send the cached values back over it. A strictly older
+  // copy (a roster read from before a save) is ignored. An equal stamp still carries the three
+  // automatic fields, because the roster stamp is the newest message, so a profile-only change
+  // keeps it the same.
   const shownBotRef = useRef(bot);
   useEffect(() => {
-    if (bot.updatedAt <= shownBotRef.current.updatedAt) return;
+    if (bot.updatedAt < shownBotRef.current.updatedAt) return;
+    const newer = bot.updatedAt > shownBotRef.current.updatedAt;
     shownBotRef.current = bot;
-    if (name.trim() === savedNameRef.current.trim()) setName(bot.name);
-    savedNameRef.current = bot.name;
-    if (description.trim() === savedDescriptionRef.current) setDescription(bot.description);
-    savedDescriptionRef.current = bot.description ?? "";
     const accepted = acceptedAutomatic.current;
     const nextNotify = bot.notifyOnFinish ?? true;
-    if (color === accepted.color) setColor(bot.color);
     const nextAvatarSet = resolveBotAvatarSet(bot.avatarSet);
+    if (color === accepted.color) setColor(bot.color);
     if (avatarSet === accepted.avatarSet) setAvatarSet(nextAvatarSet);
     if (notifyOnFinish === accepted.notifyOnFinish) setNotifyOnFinish(nextNotify);
     acceptedAutomatic.current = {
@@ -275,6 +274,13 @@ export function BotSettings({
       avatarSet: nextAvatarSet,
       notifyOnFinish: nextNotify,
     };
+    // Name, description and advanced settings only follow a strictly newer copy: an equal stamp
+    // may be the parent still holding the value from before the save.
+    if (!newer) return;
+    if (name.trim() === savedNameRef.current.trim()) setName(bot.name);
+    savedNameRef.current = bot.name;
+    if (description.trim() === savedDescriptionRef.current) setDescription(bot.description);
+    savedDescriptionRef.current = bot.description ?? "";
     const saved = JSON.parse(savedAdvanced) as unknown[];
     const next = advancedValues(bot);
     if (modelKey === saved[0]) setModelKey(next[0]);
