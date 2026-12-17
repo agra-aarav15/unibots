@@ -26,7 +26,7 @@ OpenClaw, Hermes Agent, and Claude Duet.
 
 UniBot is in beta. Learn more at [the project repository](https://github.com/agra-aarav15/unibots).
 
-## Features
+## Features (upstream Rakazo list, not independently verified on this fork)
 
 - Persistent bots with their own conversations, memory, routines, and history
 - Voice mode: speak replies, dictate, and call a bot. Bring your own ElevenLabs, OpenAI, Cartesia, or Fish Audio key, or use a Mac server's installed voices
@@ -40,15 +40,6 @@ UniBot is in beta. Learn more at [the project repository](https://github.com/agr
 ## Demo
 
 https://github.com/user-attachments/assets/dccdeddb-2134-4a56-8eed-b2e591736b1c
-
-## Thanks
-
-- [PromptLayer](https://promptlayer.com/?utm_source=github&utm_medium=referral&utm_campaign=unibot_readme)
-- [Inbox Zero](https://getinboxzero.com/?utm_source=github&utm_medium=referral&utm_campaign=unibot_readme)
-- [ConnectorMap](https://connectormap.luinbytes.dev/?utm_source=github&utm_medium=referral&utm_campaign=unibot_readme)
-- [CodeRabbit](https://www.coderabbit.ai/?utm_source=github&utm_medium=referral&utm_campaign=unibot_readme)
-- [Greptile](https://www.greptile.com/?utm_source=github&utm_medium=referral&utm_campaign=unibot_readme)
-- [Snyk](https://snyk.io/?utm_source=github&utm_medium=referral&utm_campaign=unibot_readme)
 
 ## Stack
 
