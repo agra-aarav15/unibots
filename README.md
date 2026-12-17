@@ -1,10 +1,16 @@
-This is a fork of Rakazo
+This is a fork of [Rakazo](https://github.com/elie222/rakazo).
 
 # UniBot
 
 ![UniBot](docs/readme-hero.png)
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md)
+
+## What I changed from Rakazo
+
+- Renamed the project to UniBot and added a UniBot hero image.
+- Removed five upstream workflows that did not work in this fork: `model-catalog-bump`, `publish-playwright-report`, `release-desktop`, `review-bot` and `weekly-dependencies`, plus `OPENCODE_PLAN.md`.
+- Removed three tests that pinned those removed workflows.
 
 [![GitHub stars](https://img.shields.io/github/stars/agra-aarav15/unibots?labelColor=black&style=for-the-badge&color=2563EB)](https://github.com/agra-aarav15/unibots/stargazers)
 [![Download the Android APK](https://img.shields.io/badge/Android-Download%20APK-black?labelColor=black&style=for-the-badge&logo=android&logoColor=white)](https://github.com/agra-aarav15/unibots/releases/download/android/unibots.apk)
