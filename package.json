@@ -2,7 +2,7 @@
   "name": "unibot",
   "private": true,
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.4.4",
   "author": "Aarav Agrawal",
   "license": "Apache-2.0",
   "repository": {
