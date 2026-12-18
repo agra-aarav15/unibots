@@ -21,7 +21,7 @@ The full trace is in [docs/DAY2-EVIDENCE.md](docs/DAY2-EVIDENCE.md), and the sco
 
 ## Releases
 
-Desktop app (v0.4.4) and Android APK builds from this fork are on [GitHub releases](https://github.com/agra-aarav15/unibots/releases).
+Desktop app (v0.4.4) and the Android APK `unibots.apk` are attached to the [v0.4.4 release](https://github.com/agra-aarav15/unibots/releases/tag/v0.4.4). The older [android release](https://github.com/agra-aarav15/unibots/releases/tag/android) still has the same APK.
 
 ## Upstream features and docs
 
