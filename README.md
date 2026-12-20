@@ -12,7 +12,7 @@ This is a fork of [Rakazo](https://github.com/elie222/rakazo).
 
 ## What I ran on this fork
 
-- `pnpm install --frozen-lockfile` — exit 0.
+- `pnpm install --frozen-lockfile` — exit 0. Node 24 must be 24.15.0 or newer: the `engines.node` floor is `^24.15.0` to match `jsdom@30.1.3`.
 - `pnpm run check` — exit 0, 22 tasks successful.
 - `pnpm --filter @unibot/api day2:slice <DATA_DIR>` — boots the API in-process with the scripted runtime and fake sandbox, signs up a throwaway user, creates a bot, sends one message, writes one artifact, approves it, and reads the approval back from Postgres.
 - `artifacts-approval` (4 cases) and `artifacts` tests — 27 passed.
